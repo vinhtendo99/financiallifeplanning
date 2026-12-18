@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Financial Life Planner</title>
+<style>
+:root{--bg:#fff;--surface:#f5f5f7;--text:#0b0b0c;--text2:#86868b;--line:rgba(0,0,0,.08);--grid:rgba(0,0,0,.07);--input:#ececf0;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--accent:#0a7cff;--warn:#d70015;--pos:#0a9d4a}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--surface:#1c1c1e;--text:#fff;--text2:#8e8e93;--line:rgba(255,255,255,.1);--grid:rgba(255,255,255,.09);--input:#2c2c2e;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--accent:#0a84ff;--warn:#ff453a;--pos:#30d158}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 0}
+h1{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:14px 0 4px}
+h2{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:0}
+.sub{color:var(--text2);font-size:14px;margin:0 0 14px;line-height:1.35}
+.app{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card{background:var(--surface);border-radius:22px;padding:18px}
+.results>*{margin-bottom:12px}
+.verdict{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.verdict .dot{margin-top:9px}.vt{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2}.vs{font-size:15px;color:var(--text2);margin-top:3px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 6px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{min-width:0}
+.kpi{background:var(--surface);border-radius:20px;padding:14px}
+.kpi .l{font-size:12px;color:var(--text2);font-weight:500}.kpi .l .i{margin-left:4px;vertical-align:middle}.kpi .v{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:3px;overflow-wrap:break-word}.kpi .n{font-size:12px;color:var(--text2);margin-top:3px}
+.seg{display:flex;gap:2px;background:var(--input);padding:3px;border-radius:12px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--text);padding:8px 10px;border-radius:9px;font:inherit;font-size:14px;font-weight:500;white-space:nowrap}
+.seg button.on{background:var(--bg);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.chead .seg{margin:0}
+.chip{border:0;background:var(--input);color:var(--text);border-radius:14px;padding:11px 16px;font:inherit;font-size:15px;font-weight:600;margin-top:12px;cursor:pointer}
+canvas{width:100%;height:270px;display:block;touch-action:pan-y}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--text2);margin:10px 0 0;align-items:center}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.lg{border:0;background:var(--input);color:var(--text);border-radius:12px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.lg.on{box-shadow:0 0 0 2px var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 0 14px;align-items:end}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--text2);gap:6px;font-weight:500}
+label.full{grid-column:1/-1}
+.lrow{display:flex;align-items:center;gap:6px;min-height:18px}
+.i{flex:0 0 18px;width:18px;height:18px;border-radius:9px;border:0;background:var(--input);color:var(--text2);font:700 11px/18px -apple-system,sans-serif;padding:0;cursor:help;text-align:center}
+.i:hover,.i.on{background:var(--accent);color:#fff}
+.help{font-size:12px;color:var(--text);background:var(--bg);border-radius:10px;padding:8px 10px;line-height:1.35;font-weight:400}.help[hidden]{display:none}
+input,select{font:inherit;font-size:17px;font-weight:600;color:var(--text);background:var(--input);border:0;border-radius:14px;padding:13px 14px;width:100%;outline:none;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{box-shadow:0 0 0 2px var(--accent)}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--text2) 50%),linear-gradient(135deg,var(--text2) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+details.sec{border-top:1px solid var(--line)}details.sec:first-of-type{border-top:0}
+details.sec>summary{padding:14px 2px;font-size:17px;font-weight:700;letter-spacing:-.02em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--text2);border-bottom:2px solid var(--text2);transform:rotate(45deg);margin-right:4px;transition:transform .15s}
+details.sec[open]>summary::after{transform:rotate(-135deg)}
+.plans{display:grid;gap:8px}.plan{background:var(--bg);border-radius:16px;padding:0 14px}
+.plan>summary{padding:13px 0;font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}
+.plan>summary::-webkit-details-marker{display:none}
+.plan>summary small{margin-left:auto;font-weight:500;color:var(--text2);font-size:12px;text-align:right}
+.plan .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px}.plan select{font-size:15px;padding:12px 26px 12px 10px;background-position:calc(100% - 15px) 55%,calc(100% - 9px) 55%}.plan input{padding:12px 10px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--text2);font-size:12px}tr:last-child td{border-bottom:0}
+.note{font-size:12px;color:var(--text2);margin:10px 2px;line-height:1.4}
+.warn{color:var(--warn)}
+.rec{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}.rec:first-of-type{border-top:0;padding-top:8px}.rec b{display:block;margin-bottom:3px;font-size:16px}
+.dot{flex:0 0 12px;width:12px;height:12px;border-radius:6px;margin-top:6px}.g{background:var(--pos)}.y{background:#ffb000}.r{background:var(--warn)}.dot.k{background:var(--accent)}
+.adv{display:none}body.advanced .adv{display:block}
+#nojs{background:#fff3cd;color:#5c4400;border-radius:16px;padding:14px;margin:10px 0;font-size:14px}
+#err{display:none;background:#fdecea;color:#7a1c14;border-radius:14px;padding:12px;margin:8px 0;font-size:12px;white-space:pre-wrap}
+#tip{position:fixed;pointer-events:none;background:var(--text);color:var(--bg);border-radius:12px;padding:8px 10px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.28);display:none;z-index:50;max-width:300px;line-height:1.35}
+
+.eyebrow{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.col{display:flex;flex-direction:column}.col>.verdict{order:1}.col>.chead{order:3}.col>.cap{order:4}.col>#plansel{order:5}.col>#capCase{order:6}.col>#segCase{order:7}.col>canvas{order:8}.col>#leg1{order:9}.col>#assume{order:10;margin:10px 0 0}.col>.ex{order:11;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.ex{display:grid;gap:10px}.ex div{font-size:14px;line-height:1.4}.ex b{display:block;font-size:11px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+@media (min-width:960px){.col>.ex{order:2;margin:0 0 18px;padding:0 0 18px;border-top:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(3,1fr);gap:20px}.bnav{display:none!important}body{padding-bottom:24px}
+.wrap{max-width:1280px;padding:28px 32px 0}
+h1{font-size:34px}
+.app{grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
+.side{order:-1;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+canvas{height:340px}
+.card{padding:22px}
+.vt{font-size:26px}
+}
+.hint{background:var(--surface);border-radius:14px;padding:10px 14px;font-size:13px;color:var(--text2);margin:0 0 12px}.hint[hidden]{display:none}
+.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:4px;padding:4px;border-radius:18px;background:var(--surface);box-shadow:0 4px 24px rgba(0,0,0,.25);z-index:20}
+.bnav button{border:0;background:transparent;color:var(--text);font:inherit;font-size:15px;font-weight:700;padding:11px 22px;border-radius:14px;cursor:pointer}.bnav button:active{background:var(--input)}
+@media (max-width:959px){body{padding-bottom:96px}}
+.cap{font-size:13px;font-weight:700;margin:8px 0 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}h2 .i{vertical-align:middle;margin-left:6px}.cap span{font-weight:400;color:var(--text2);font-size:12px}
+.plansel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.pr{position:relative;display:flex;flex-direction:column;gap:3px;padding:12px 10px 10px 36px;border-radius:16px;background:var(--bg);cursor:pointer;color:var(--text);font-size:14px;box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .12s}
+.pr:hover{box-shadow:inset 0 0 0 1.5px var(--text2)}
+.pr input{position:absolute;opacity:0;width:0;height:0}
+.pr .rc{position:absolute;left:11px;top:13px;width:18px;height:18px;border-radius:9px;border:2px solid var(--text2);background:var(--bg)}
+.pr.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.pr.on .rc{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 4.5px,var(--bg) 5px)}
+.pr input:focus-visible+.rc{outline:2px solid var(--accent);outline-offset:2px}
+.pr b{display:flex;align-items:center;gap:6px;font-size:15px}.pr b i{display:inline-block;width:12px;height:4px;border-radius:2px}
+.pr small{font-size:11px;color:var(--text2);line-height:1.3}
+@media (max-width:600px){.plansel{grid-template-columns:1fr}.pr{flex-direction:row;align-items:center;gap:10px;padding:13px 12px 13px 40px}.pr .rc{top:50%;margin-top:-9px}.pr b{white-space:nowrap}.pr small{margin-left:auto;text-align:right}}
+.fb{font-size:10px;background:var(--accent);color:#fff;border-radius:8px;padding:2px 7px;font-weight:700;margin-left:6px}.fb:empty{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.lang{flex:0 0 auto;margin:10px 0 0}.lang button{padding:7px 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>Financial Life Planner</h1><div class="seg lang" id="lang" role="group" aria-label="Sprache / Language"><button data-l="de">DE</button><button data-l="en">EN</button></div></div>
+<p class="sub" data-en="How much wealth will you build, how much can you withdraw later, and does your plan hold up when markets are bad? Everything you enter stays on your device.">Wie viel Vermögen baust du auf, wie viel Geld kannst du dir später auszahlen lassen, und hält dein Plan auch in schlechten Börsenzeiten? Alle Eingaben bleiben auf deinem Gerät.</p>
+<div id="nojs"><b>Diese Seite braucht einen Browser mit JavaScript.</b> Dateivorschauen (Slack, Mail, "Dateien"-App, Quick Look) führen sie nicht aus und zeigen sie leer. Öffne sie in Safari oder Chrome.<br><br><b>This page needs a browser with JavaScript.</b> File previews (Slack, Mail, Files app, Quick Look) do not run it and show it empty. Open it in Safari or Chrome.</div>
+<div id="hint" class="hint" data-en="You are seeing example values. Replace them with your own numbers in &quot;Your start&quot;, &quot;Your goal&quot; and &quot;Savings plans&quot;. The &quot;i&quot; next to each field explains it with an example.">Du siehst Beispielwerte. Ersetze sie in den Feldern "Dein Start", "Dein Ziel" und "Sparpläne" durch deine eigenen Zahlen. Neben jedem Feld erklärt dir das "i" mit einem Beispiel, was gemeint ist.</div>
+<div id="err"></div>
+<div class="app">
+<main class="results" id="res">
+<section class="card col">
+<div class="verdict" id="verdict"></div>
+<div class="ex" id="ex"></div>
+<div class="chead"><h2 data-en="Wealth by plan">Vermögen im Plan-Vergleich<button type="button" class="i" data-info="chart1" aria-label="Info">i</button></h2><div class="seg" id="segReal"></div></div>
+<div class="cap" data-en="Plan in focus">Plan im Fokus<button type="button" class="i" data-info="focus" aria-label="Info">i</button></div>
+<div class="plansel" id="plansel" role="radiogroup" aria-label="Plan im Fokus"></div>
+<div class="cap" id="capCase" data-en="How do markets perform?">Wie entwickelt sich die Börse?<button type="button" class="i" data-info="cases" aria-label="Info">i</button></div>
+<div class="seg" id="segCase"></div>
+<canvas id="c1"></canvas>
+<div class="legend" id="leg1"></div>
+<p class="note" id="assume"></p>
+</section>
+<div class="kpis" id="kpis"></div>
+<section class="card"><h2 style="margin-bottom:6px" data-en="Recommendations">Empfehlungen<button type="button" class="i" data-info="recs" aria-label="Info">i</button></h2><div id="recs"></div></section>
+<section class="card"><h2 data-en="Range for the selected plan">Spannbreite des gewählten Plans<button type="button" class="i" data-info="chart2" aria-label="Info">i</button></h2><canvas id="c2"></canvas><div class="legend" id="leg2"></div></section>
+<section class="card"><h2 style="margin-bottom:6px" data-en="Numbers compared">Zahlen im Vergleich</h2><div style="overflow-x:auto"><table id="cmp"></table></div><p class="note" id="cmpNote"></p></section>
+</main>
+<aside class="side card" id="side">
+<div class="seg" id="segMode"></div>
+<details class="sec" open><summary data-en="1 · Your start">1 · Dein Start</summary><div class="grid">
+<label data-en="Age today">Alter heute<input id="age0" type="number" inputmode="numeric"></label>
+<label data-en="Savings today (EUR)">Vermögen heute (EUR)<input id="start" type="number" inputmode="numeric"></label>
+<label class="full" data-en="Of which in cash savings (%)">Davon in Tagesgeld (%)<input id="cashPct" type="number" inputmode="decimal"></label>
+<p class="note" id="assets" style="grid-column:1/-1;margin:0"></p>
+</div></details>
+<details class="sec" open><summary data-en="2 · Your goal">2 · Dein Ziel</summary><div class="grid">
+<label class="full" data-en="From what age do you want to withdraw money? (default for all plans)">Ab welchem Alter lässt du dir Geld auszahlen? (Standard für alle Sparpläne)<input id="drawStart" type="number" inputmode="numeric"></label>
+<label class="full" data-en="Desired monthly income in retirement (after tax)">Wunsch-Einkommen pro Monat im Ruhestand (netto)<input id="lifestyle" type="number" inputmode="numeric"></label>
+<label data-en="State pension per month (after tax)">Gesetzliche Rente pro Monat (netto)<input id="pension" type="number" inputmode="numeric"></label>
+<label data-en="Pension from age">Rente ab Alter<input id="pensionAge" type="number" inputmode="numeric"></label>
+<p class="note" id="split" style="grid-column:1/-1;margin:0"></p>
+<label class="full" data-en="Market crash test">Börsencrash-Test<select id="crashPreset">
+<option value="none" data-en="No crash test">Kein Crash-Test</option>
+<option value="d0" data-en="Market crashes when withdrawals start">Börse bricht ein, wenn die Auszahlungen starten</option>
+<option value="d0b" data-en="Market crashes and falls further the next year">Börse bricht ein und fällt im Jahr danach weiter</option>
+<option value="ld" data-en="10 years of almost no growth after withdrawals start">10 Jahre lang kaum Wachstum nach Auszahlungsbeginn</option>
+<option value="custom" data-en="Market crashes at an age you choose">Börse bricht in einem Alter deiner Wahl ein</option></select></label>
+<p class="note" id="stressNote" style="grid-column:1/-1;margin:0"></p>
+</div></details>
+<details class="sec" open><summary data-en="3 · Compare savings plans">3 · Sparpläne vergleichen</summary><div class="plans" id="plans"></div><p class="note" data-en="How many more years will you save, and how much per month? Each plan can have its own withdrawal age. If that field is empty, the age from &quot;Your goal&quot; applies. That way you can compare, for example, withdrawals from 60 with withdrawals from 65. All three plans appear in the chart.">Wie viele Jahre sparst du noch, und wie viel pro Monat? Jeder Sparplan kann ein eigenes Auszahlungsalter haben. Bleibt das Feld leer, gilt das Alter aus "Dein Ziel". So vergleichst du zum Beispiel Auszahlung ab 60 mit Auszahlung ab 65. Alle drei Pläne erscheinen im Graph.</p></details>
+<details class="sec adv" id="advBox" open><summary data-en="More settings">Weitere Einstellungen</summary>
+<div class="grid">
+<label data-en="Money should last until age">Geld soll reichen bis Alter<input id="endAge" type="number" inputmode="numeric"></label>
+<label data-en="Share of ETF value you paid in yourself (%)">Vom ETF-Vermögen selbst eingezahlt (%)<input id="basisE" type="number" inputmode="decimal"></label>
+<label data-en="Interest on cash savings (% per year)">Zins auf Tagesgeld (% pro Jahr)<input id="cashRate" type="number" inputmode="decimal" step="0.1"></label>
+<label data-en="Inflation (% per year)">Preissteigerung (% pro Jahr)<input id="inflation" type="number" inputmode="decimal" step="0.1"></label>
+<label data-en="Tax-free gains per year (EUR)">Steuerfreier Gewinn pro Jahr (EUR)<input id="allowance" type="number" inputmode="numeric"></label>
+<label data-en="Side income in retirement (after tax, per month)">Nebenverdienst im Ruhestand (netto pro Monat)<input id="partTime" type="number" inputmode="numeric"></label>
+<label data-en="Side income until age">Nebenverdienst bis Alter<input id="partTimeUntil" type="number" inputmode="numeric"></label>
+<label data-en="How are withdrawals calculated?">Wie wird ausgezahlt?<select id="mode"><option value="target" data-en="Based on desired income">Nach Wunsch-Einkommen</option><option value="pct" data-en="Fixed percentage of savings">Fester Prozentsatz vom Vermögen</option></select></label>
+<label data-en="Percentage per year (%)">Prozentsatz pro Jahr (%)<input id="pctRate" type="number" inputmode="decimal" step="0.1"></label>
+<label data-en="Your own crash at age">Eigener Börsencrash im Alter<input id="c1Age" type="number" inputmode="numeric"></label>
+<label data-en="Crash: change in the crash year (%)">Crash: Verlust im Crash-Jahr (%)<input id="c1E" type="number" inputmode="decimal"></label>
+<label data-en="Crash: change in the following year (%)">Crash: Entwicklung im Jahr danach (%)<input id="c2E" type="number" inputmode="decimal"></label>
+<label data-en="Growth per year in the 10 weak years (%)">Wachstum pro Jahr in den 10 schwachen Jahren (%)<input id="lostRate" type="number" inputmode="decimal" step="0.5"></label>
+<label data-en="Weak: return until withdrawals (%)">Schlecht: Rendite bis Auszahlung (%)<input id="w1" type="number" inputmode="decimal" step="0.5"></label>
+<label data-en="Weak: return afterwards (%)">Schlecht: Rendite danach (%)<input id="w2" type="number" inputmode="decimal" step="0.5"></label>
+<label data-en="Normal: return until withdrawals (%)">Normal: Rendite bis Auszahlung (%)<input id="m1" type="number" inputmode="decimal" step="0.5"></label>
+<label data-en="Normal: return afterwards (%)">Normal: Rendite danach (%)<input id="m2" type="number" inputmode="decimal" step="0.5"></label>
+<label data-en="Strong: return until withdrawals (%)">Gut: Rendite bis Auszahlung (%)<input id="o1" type="number" inputmode="decimal" step="0.5"></label>
+<label data-en="Strong: return afterwards (%)">Gut: Rendite danach (%)<input id="o2" type="number" inputmode="decimal" step="0.5"></label>
+</div>
+<p class="note" data-en="Tax: 26.375% on gains (German rules); for ETFs 30% of the gains are tax-free; interest on cash savings is fully taxed. Statutory health insurance, no church tax. Enter pension and side income after tax.">Steuer: 26,375 % auf Gewinne, bei ETFs sind 30 % davon steuerfrei, Zinsen auf Tagesgeld werden voll versteuert. Gesetzliche Krankenversicherung, keine Kirchensteuer. Rente und Nebenverdienst bitte netto eingeben.</p>
+</details>
+</aside>
+</div>
+<p class="note" data-en="A model, not financial advice. Returns are assumptions, not forecasts. Saving stops no later than when withdrawals begin. &quot;Crisis case&quot; = weak market years plus a crash right when withdrawals start.">Modell, keine Anlageberatung. Renditen sind Annahmen, keine Prognosen. Das Sparen endet spätestens, wenn die Auszahlungen beginnen. "Krisenfall" = schwache Börsenjahre plus ein Crash direkt zu Beginn der Auszahlungen.</p>
+</div>
+<nav class="bnav" id="bnav"><button data-go="res" data-en="Results">Ergebnis</button><button data-go="side" data-en="Inputs">Eingaben</button></nav>
+<div id="tip"></div>
+<script>
+// ---- Simulation core (monthly): ETF pot with tax basis + Tagesgeld pot (interest taxed yearly), cash is used first ----
+var TAX = 0.26375, TF = 0.70;
+function simulate(p) {
+  var N = Math.round((p.endAge - p.age0) * 12);
+  var drawM = Math.max(0, Math.round((p.drawStart - p.age0) * 12));
+  var contribM = Math.max(0, Math.round((Math.min(p.contribEndAge, p.drawStart) - p.age0) * 12));
+  var C = p.start * p.cashShare, E = p.start - C, bE = E * p.basisE;
+  var cashM = Math.pow(1 + p.cashRate * (1 - TAX), 1 / 12) - 1;
+  var out = { age: [p.age0], nom: [p.start], real: [p.start], E: [E], C: [C],
+              drawNomM: [0], drawRealM: [0], ptNomM: [0], penNomM: [0], ptRealM: [0], penRealM: [0], depletedAge: null };
+  var sumDraw = 0, sumDrawReal = 0, sumPt = 0, sumPen = 0, sumPtR = 0, sumPenR = 0, A = 0, depleted = false;
+  for (var t = 1; t <= N; t++) {
+    var y = Math.floor((t - 1) / 12), ageY = p.age0 + y;
+    if ((t - 1) % 12 === 0) A = p.allowance || 0;
+    var rE = t <= drawM ? p.rAcc : p.rDraw;
+    if (p.lostOn && ageY >= p.lostStart && ageY < p.lostStart + p.lostYears) rE = p.lostRate;
+    if (p.crashOn) {
+      if (ageY === p.c1Age) rE = p.c1E;
+      else if (p.c2On && ageY === p.c1Age + 1) rE = p.c2E;
+    }
+    E *= Math.pow(1 + rE, 1 / 12); C *= 1 + cashM;
+    if (t <= contribM) { var c = p.monthly + ((p.extra > 0 && t % p.extraEvery === 0) ? p.extra : 0); E += c; bE += c; }
+    var infl = Math.pow(1 + p.inflation, t / 12);
+    var ageNow = p.age0 + t / 12;
+    var pen = (ageNow > p.pensionAge) ? p.pension : 0;
+    var pt = (ageNow <= p.partTimeUntil) ? p.partTime : 0;
+    if (t > drawM && !depleted) {
+      var net = 0, q = (E > 0) ? Math.max(0, 1 - bE / E) * TF : 0;
+      var want = (p.mode === 'pct') ? p.pctRate * (E + C) / 12 : Math.max(0, p.lifestyle - pt - pen) * infl;
+      // 1) cash first (no tax on principal)
+      var fromC = Math.min(C, want); C -= fromC; net += fromC;
+      var rest = want - fromC;
+      if (p.mode === 'pct') { /* want is a gross amount, cash portion counts 1:1, ETF portion is taxed below */ }
+      if (rest > 1e-9) {
+        // 2) ETFs: gross sale g so that net after tax equals rest (target mode) or g = rest (pct mode, gross)
+        var g, netE;
+        if (p.mode === 'pct') { g = rest; netE = g - TAX * Math.max(0, q * g - A); }
+        else { g = (q * rest <= A) ? rest : (rest - TAX * A) / (1 - TAX * q); netE = rest; }
+        if (g >= E) {
+          g = E; netE = g - TAX * Math.max(0, q * g - A);
+          if (p.mode !== 'pct' && fromC + netE < want - 1e-6 || (p.mode === 'pct' && E + C <= 0)) {
+            depleted = true; out.depletedAge = out.depletedAge || +(p.age0 + t / 12).toFixed(1);
+          }
+          E = 0; bE = 0;
+        } else {
+          A = Math.max(0, A - q * g);
+          bE -= bE * g / E; E -= g;
+        }
+        net += netE;
+      }
+      if (E <= 0 && C <= 1e-6 && !depleted && net < want - 1e-6) { depleted = true; out.depletedAge = out.depletedAge || +(p.age0 + t / 12).toFixed(1); }
+      sumDraw += net; sumDrawReal += net / infl;
+    }
+    sumPt += pt * infl; sumPtR += pt; sumPen += pen * infl; sumPenR += pen;
+    if (t % 12 === 0) {
+      out.age.push(p.age0 + t / 12); var nom = E + C;
+      out.nom.push(nom); out.real.push(nom / infl); out.E.push(E); out.C.push(C);
+      out.drawNomM.push(sumDraw / 12); out.drawRealM.push(sumDrawReal / 12);
+      out.ptNomM.push(sumPt / 12); out.ptRealM.push(sumPtR / 12);
+      out.penNomM.push(sumPen / 12); out.penRealM.push(sumPenR / 12);
+      sumDraw = sumDrawReal = sumPt = sumPtR = sumPen = sumPenR = 0;
+    }
+  }
+  return out;
+}
+function lastOf(a) { return a[a.length - 1]; }
+function maxLifestyle(p) {
+  var lo = 0, hi = 80000;
+  for (var i = 0; i < 18; i++) {
+    var mid = (lo + hi) / 2, q = Object.assign({}, p, { mode: 'target', lifestyle: mid });
+    var o = simulate(q);
+    if (o.depletedAge === null && lastOf(o.nom) > 0) lo = mid; else hi = mid;
+  }
+  return lo;
+}
+if (typeof module !== 'undefined') module.exports = { simulate: simulate, maxLifestyle: maxLifestyle };
+// ---- App state, calculation, recommendations (plain-language texts) ----
+var DEF={age0:35,start:150000,cashPct:10,drawStart:60,lifestyle:3000,pension:1200,pensionAge:67,crashPreset:'none',
+ yA:5,mA:1500,eA:0,fA:'12',dA:'',yB:10,mB:1500,eB:0,fB:'12',dB:'',yC:10,mC:1500,eC:3000,fC:'3',dC:'65',
+ endAge:85,basisE:70,cashRate:2,inflation:2,partTime:0,partTimeUntil:60,mode:'target',pctRate:3.5,allowance:0,
+ c1Age:60,c1E:-35,c2E:-15,lostRate:2,w1:5,w2:3,m1:7,m2:5,o1:9,o2:7};
+var KEYS=Object.keys(DEF), STR={mode:1,crashPreset:1,fA:1,fB:1,fC:1,dA:1,dB:1,dC:1};
+var st=Object.assign({},DEF), ui={adv:false,plan:0,cs:1,real:true};
+try{var sv=JSON.parse(localStorage.getItem('flp.v6')||'null');if(sv){KEYS.forEach(function(k){if(k in sv)st[k]=sv[k]});if(sv._ui)Object.assign(ui,sv._ui)}}catch(e){}
+var PL=[{n:'Plan A',y:'yA',m:'mA',e:'eA',f:'fA',d:'dA',c:'--s1'},{n:'Plan B',y:'yB',m:'mB',e:'eB',f:'fB',d:'dB',c:'--s2'},{n:'Plan C',y:'yC',m:'mC',e:'eC',f:'fC',d:'dC',c:'--s3'}];
+function freqName(v){return v==='12'?T('jährlich','yearly'):(v==='6'?T('halbjährlich','half-yearly'):T('quartalsweise','quarterly'))}
+var CS=[{n:'Schlecht',k:'w'},{n:'Normal',k:'m'},{n:'Gut',k:'o'}];
+function $(id){return document.getElementById(id)}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function nf(x,d){return x.toLocaleString(LANG==='en'?'en-GB':'de-DE',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function fMM(x){return Math.abs(x)>=1e6?nf(x/1e6,2)+T(' Mio. EUR',' million EUR'):nf(Math.round(x/1000)*1000)+' EUR'}
+function fM(x){return nf(Math.round(x/10)*10)+' EUR'}
+function f50(x){return nf(Math.round(x/50)*50)+' EUR'}
+function ax(v){return v>=1e6?nf(v/1e6,1)+T(' Mio.','M'):v>=1000?nf(v/1000)+T(' Tsd.','k'):nf(v)}
+function N(k){return +st[k]}
+function planDraw(pl){var v=st[pl.d];return(v===''||v==null||isNaN(+v)||+v<=0)?Math.round(+st.drawStart):Math.round(+v)}
+function params(pi,ck,preset){
+ var pl=PL[pi],s=st,n=N,p={age0:n('age0'),start:n('start'),cashShare:n('cashPct')/100,cashRate:n('cashRate')/100,basisE:n('basisE')/100,
+  monthly:n(pl.m),extra:n(pl.e),extraEvery:+s[pl.f]||12,drawStart:planDraw(pl),contribEndAge:n('age0')+n(pl.y),mode:s.mode,lifestyle:n('lifestyle'),
+  partTime:n('partTime'),partTimeUntil:n('partTimeUntil'),pension:n('pension'),pensionAge:n('pensionAge'),pctRate:n('pctRate')/100,
+  inflation:n('inflation')/100,endAge:n('endAge'),rAcc:n(ck+'1')/100,rDraw:n(ck+'2')/100,allowance:n('allowance'),
+  c1E:n('c1E')/100,c2E:n('c2E')/100,lostRate:n('lostRate')/100,
+  crashOn:false,c2On:false,lostOn:false,c1Age:0,lostStart:0,lostYears:10},d=p.drawStart,cp=preset===undefined?s.crashPreset:preset;
+ if(cp==='d0'||cp==='d0b'){p.crashOn=true;p.c1Age=d;p.c2On=cp==='d0b'}
+ else if(cp==='custom'){p.crashOn=true;p.c1Age=Math.round(n('c1Age'))}
+ else if(cp==='ld'){p.lostOn=true;p.lostStart=d}
+ return p}
+function robustOf(p){return Object.assign({},p,{rAcc:N('w1')/100,rDraw:N('w2')/100,crashOn:true,c1Age:p.drawStart,c2On:false,lostOn:false})}
+function robMax(p){return maxLifestyle(robustOf(p))}
+var RES=[],REC=null;
+function compute(){
+ RES=PL.map(function(pl,i){return CS.map(function(c){var p=params(i,c.k),o=simulate(p);return {p:p,o:o,max:maxLifestyle(p)}})});
+ RES.forEach(function(r,i){r.rob=robMax(r[1].p)});
+ REC=recs(ui.plan)}
+function tweak(p,o){return Object.assign({},p,o)}
+function bisect(lo,hi,ok,it){for(var i=0;i<it;i++){var m=(lo+hi)/2;if(ok(m))hi=m;else lo=m}return hi}
+function krise(){return T('schwache Börsenjahre plus ein Crash direkt zu Beginn der Auszahlungen','weak market years plus a crash right when withdrawals start')}
+function recs(pi){
+var r=RES[pi],p=r[1].p,tg=N('lifestyle'),rob=r.rob,mid=r[1].max,out=[],pct=nf(Math.round(rob/tg*100)),E=p.endAge,K=krise();
+var tier=rob>=tg?'g':(mid>=tg?'y':'r');
+if(tier==='g')out.push(['g',T('Dein Ziel hält auch im Krisenfall','Your goal holds even in the crisis case'),T('Dein Wunsch-Einkommen von '+fM(tg)+' pro Monat (Vermögen plus Rente) reicht bis Alter '+E+', selbst bei '+K+'. Im Krisenfall wären sogar bis zu '+fM(rob)+' pro Monat möglich.','Your desired income of '+fM(tg)+' per month (savings plus pension) lasts until age '+E+', even with '+K+'. In the crisis case up to '+fM(rob)+' per month would be possible.')]);
+else if(tier==='y')out.push(['y',T('Nur im Normalfall gedeckt','Only covered in the normal case'),T('Im Normalfall ('+N('m1')+' % Rendite pro Jahr) reicht dein Vermögen bis Alter '+E+' für bis zu '+fM(mid)+' pro Monat. Im Krisenfall ('+K+') reicht es nur für '+fM(rob)+' pro Monat, das sind '+pct+' % deines Ziels.','In the normal case ('+N('m1')+'% return per year) your savings last until age '+E+' for up to '+fM(mid)+' per month. In the crisis case ('+K+') they only cover '+fM(rob)+' per month, that is '+pct+'% of your goal.')]);
+else out.push(['r',T('Ziel nicht gedeckt','Goal not covered'),T('Selbst im Normalfall reicht dein Vermögen bis Alter '+E+' nur für '+fM(mid)+' pro Monat, im Krisenfall für '+fM(rob)+'. Dein Wunsch-Einkommen liegt bei '+fM(tg)+' pro Monat.','Even in the normal case your savings only cover '+fM(mid)+' per month until age '+E+', and '+fM(rob)+' in the crisis case. Your desired income is '+fM(tg)+' per month.')]);
+var needM=bisect(0,40000,function(m){return robMax(tweak(p,{monthly:m}))>=tg},12),can=robMax(tweak(p,{monthly:40000}))>=tg;
+if(tier==='g'){
+if(needM<p.monthly*0.9)out.push(['k',T('Du könntest weniger sparen','You could save less'),T('Mit nur ca. '+f50(needM)+' pro Monat statt '+f50(p.monthly)+' wäre dein Ziel auch im Krisenfall noch gedeckt.','With only about '+f50(needM)+' per month instead of '+f50(p.monthly)+' your goal would still be covered in the crisis case.')]);
+else out.push(['k',T('Deine Sparrate passt','Your savings rate fits'),T('Deutlich weniger als ca. '+f50(needM)+' pro Monat würde im Krisenfall nicht mehr reichen.','Saving clearly less than about '+f50(needM)+' per month would no longer be enough in the crisis case.')]);
+var dmin=Math.round(bisect(Math.max(p.age0+1,Math.min(45,p.drawStart)),p.drawStart,function(d){return robMax(tweak(p,{drawStart:Math.round(d)}))>=tg},6));
+if(dmin<p.drawStart)out.push(['k',T('Früher auszahlen lassen','Withdraw earlier'),T('Du könntest schon ab Alter '+dmin+' (statt '+p.drawStart+') Geld entnehmen und wärst auch im Krisenfall noch gedeckt.','You could start withdrawing from age '+dmin+' (instead of '+p.drawStart+') and would still be covered in the crisis case.')]);
+}else{
+if(can)out.push(['k',T('Mehr sparen','Save more'),T('Damit dein Ziel auch im Krisenfall hält, bräuchte dieser Sparplan ca. '+f50(needM)+' pro Monat statt '+f50(p.monthly)+'.','For your goal to hold in the crisis case, this plan would need about '+f50(needM)+' per month instead of '+f50(p.monthly)+'.')]);
+else out.push(['k',T('Mehr sparen','Save more'),T('Auch 40.000 EUR pro Monat reichen bei '+nf(N(PL[pi].y))+' Sparjahren nicht. Ändere das Auszahlungsalter, das Wunsch-Einkommen oder die Sparjahre.','Even 40,000 EUR per month is not enough with '+nf(N(PL[pi].y))+' years of saving. Change the withdrawal age, the desired income or the saving years.')]);
+var dd=null;for(var d=p.drawStart+1;d<=p.endAge-8&&dd===null;d++){if(robMax(tweak(p,{drawStart:d}))>=tg)dd=d}
+if(dd!==null)out.push(['k',T('Später auszahlen lassen','Withdraw later'),T('Wenn du erst ab Alter '+dd+' (statt '+p.drawStart+') Geld entnimmst, hält dein Ziel auch im Krisenfall.','If you only start withdrawing from age '+dd+' (instead of '+p.drawStart+'), your goal holds in the crisis case.')]);
+else out.push(['k',T('Später auszahlen lassen','Withdraw later'),T('Auch ein späterer Beginn der Auszahlungen (bis Alter '+(p.endAge-8)+') reicht im Krisenfall nicht.','Even starting withdrawals later (up to age '+(p.endAge-8)+') is not enough in the crisis case.')]);
+out.push(['k',T('Wunsch-Einkommen senken','Lower your desired income'),T('Im Krisenfall reicht dieser Sparplan für '+fM(rob)+' pro Monat ('+pct+' % deines Ziels). Setzt du dein Wunsch-Einkommen auf diesen Wert, hält der Plan auch im Krisenfall.','In the crisis case this plan covers '+fM(rob)+' per month ('+pct+'% of your goal). If you set your desired income to this value, the plan holds in the crisis case too.')]);
+}
+var gYear=robMax(tweak(p,{contribEndAge:p.contribEndAge+1}))-rob,gLate=robMax(tweak(p,{drawStart:p.drawStart+1}))-rob,gRate=robMax(tweak(p,{monthly:p.monthly*1.1}))-rob;
+var L=[[T('1 Jahr später auszahlen lassen','Withdraw 1 year later'),gLate],[T('1 Jahr länger sparen','Save 1 year longer'),gYear],[T('10 % mehr sparen pro Monat','Save 10% more per month'),gRate]].sort(function(a,b){return b[1]-a[1]});
+out.push(['k',T('Größter Hebel','Biggest lever'),T('So viel mehr Einkommen pro Monat gibt dir das im Krisenfall: ','Extra monthly income this gives you in the crisis case: ')+L.map(function(x){return x[0]+': +'+fM(Math.max(0,x[1]))}).join(' · ')]);
+var cp0=N('cashPct');if(cp0<=90){var dc=robMax(tweak(p,{cashShare:(cp0+10)/100}))-rob;if(Math.abs(dc)>=10)out.push(['k',T('Tagesgeld-Anteil','Cash share'),T('Hältst du 10 Prozentpunkte mehr als Tagesgeld (von '+nf(cp0)+' % auf '+nf(cp0+10)+' %), '+(dc>=0?'steigt':'sinkt')+' das mögliche Einkommen im Krisenfall um '+fM(Math.abs(dc))+' pro Monat. Tagesgeld schützt bei einem Crash, bringt aber weniger Rendite. Ausgezahlt wird zuerst aus dem Tagesgeld.','If you hold 10 percentage points more in cash (from '+nf(cp0)+'% to '+nf(cp0+10)+'%), the possible income in the crisis case '+(dc>=0?'rises':'falls')+' by '+fM(Math.abs(dc))+' per month. Cash protects against a crash but earns less. Withdrawals come from cash first.')]);}
+var best=RES.map(function(x){return x.rob}),bi=best.indexOf(Math.max.apply(null,best));
+if(PL.length>1&&bi!==pi)out.push(['k',T('Planvergleich','Plan comparison'),T(PL[bi].n+' hält im Krisenfall am meisten aus ('+fM(best[bi])+' pro Monat).',PL[bi].n+' holds up best in the crisis case ('+fM(best[bi])+' per month).')]);
+return out}
+function save(){try{localStorage.setItem('flp.v6',JSON.stringify(Object.assign({},st,{_ui:ui})))}catch(e){}}
+// ---- Language: DE / EN ----
+var LANG=(function(){try{var s=localStorage.getItem('flp.lang');if(s)return s}catch(e){}return (navigator.language||'de').toLowerCase().indexOf('de')===0?'de':'en'})();
+function T(de,en){return LANG==='en'?en:de}
+function textHost(el){return (el.tagName==='LABEL'&&el.querySelector('.lrow'))||el}
+function getFirstText(el){var h=textHost(el);for(var i=0;i<h.childNodes.length;i++){var n=h.childNodes[i];if(n.nodeType===3&&n.nodeValue.trim())return n.nodeValue}return ''}
+function setFirstText(el,t){var h=textHost(el);for(var i=0;i<h.childNodes.length;i++){var n=h.childNodes[i];if(n.nodeType===3&&n.nodeValue.trim()){n.nodeValue=t;return}}h.insertBefore(document.createTextNode(t),h.firstChild)}
+var HELP_EN={age0:'Your age today in years. Example: 35.',
+start:'Everything you have saved for later today: ETFs plus cash savings, in euros. Example: 150000 (that is 150,000 EUR).',
+cashPct:'What percentage of that sits in a savings or deposit account. The rest counts as ETFs (funds that hold many shares at once, for example a world ETF). Example: 10 means 10% cash and 90% ETFs.',
+drawStart:'From this age you withdraw money from your savings every month. You also stop saving no later than then. This is the default for all savings plans, unless a plan below has its own age. Example: 60.',
+lifestyle:'How much money you want to have each month in retirement in total, after tax, in today\'s euros. This means money from your savings AND your state pension together. Until your pension starts, your savings pay everything; after that, only the difference. Example: 3000 with a 1200 pension from 67: your savings pay 3000 until 67, then 1800.',
+pension:'Your state pension per month after tax and health insurance, in today\'s euros. You find it in your pension statement. No pension: 0. Example: 1200.',
+pensionAge:'From this age you receive your state pension. Example: 67.',
+crashPreset:'Checks whether your plan holds up when markets do badly. Pick a scenario and the numbers and charts change. What the selected option means exactly is shown right below the dropdown, with a worked example.',
+endAge:'Your money should last until this age. Example: 85.',
+basisE:'What percentage of your current ETF value did you pay in yourself? The rest is gains, which are taxed when you sell. Example: 70 means: of 100,000 EUR in ETFs you paid in 70,000 EUR and have 30,000 EUR of gains.',
+cashRate:'The interest you earn per year on your cash savings, in percent, before tax (the page deducts the tax itself). Example: 2.',
+inflation:'By how many percent per year prices rise on average. The page uses it to convert amounts into today\'s euros so you can compare them with today\'s prices. Example: 2.',
+allowance:'This much gain per year stays tax-free for you (the German saver\'s allowance). Example: 1000 for single people or 2000 for married couples with joint savings.',
+partTime:'Money you earn on the side in retirement (for example part-time), after tax, per month in today\'s euros. It lowers what your savings have to pay out. None: 0. Example: 1500.',
+partTimeUntil:'You earn side income until this age. Example: 63.',
+mode:'"Based on desired income": your savings pay out enough for you to reach your desired income (default). "Fixed percentage of savings": each year you withdraw a fixed percentage of your current savings, no matter how much you need.',
+pctRate:'Only relevant for "Fixed percentage of savings": the percentage of your savings you withdraw per year. Example: 3.5 means: with 1,000,000 EUR of savings that is 35,000 EUR per year.',
+c1Age:'Only relevant for the crash test "Market crashes at an age you choose": prices fall at this age. Example: 60.',
+c1E:'How much ETF prices change in the crash year, in percent. A minus means a loss. Example: -35 means: 100,000 EUR are only worth 65,000 EUR afterwards.',
+c2E:'How ETFs develop in the year after the crash, in percent. Only relevant for "Market crashes and falls further the next year". Example: -15 means a further 15% loss.',
+lostRate:'Only relevant for "10 years of almost no growth": your ETF savings grow by this many percent per year during those 10 years. Example: 2.',
+w1:'Average yearly growth of your savings until withdrawals start, if markets are weak. An assumption, not a forecast. Example: 5.',
+w2:'Average yearly growth of your savings after withdrawals start, if markets are weak. Usually lower than before, because people invest more cautiously then. Example: 3.',
+m1:'Average yearly growth of your savings until withdrawals start, if markets are normal. Example: 7.',
+m2:'Average yearly growth of your savings after withdrawals start, if markets are normal. Example: 5.',
+o1:'Average yearly growth of your savings until withdrawals start, if markets are strong. Example: 9.',
+o2:'Average yearly growth of your savings after withdrawals start, if markets are strong. Example: 7.'};
+['A','B','C'].forEach(function(x){
+ HELP_EN['y'+x]='How many years from today you keep saving every month. Example: 10 means: you save until age 45 if you are 35 today.';
+ HELP_EN['m'+x]='The amount in euros you put into ETFs every month while you are saving. Example: 1500.';
+ HELP_EN['e'+x]='An extra amount you put into ETFs on top of your monthly saving, for example from a bonus or from sold employee shares (RSUs). None: 0. Example: 3000.';
+ HELP_EN['f'+x]='How often you pay in the extra amount: yearly (every 12 months), half-yearly (every 6 months) or quarterly (every 3 months). The first payment comes after that period. Example: quarterly with 3000 EUR is 12,000 EUR extra per year.';
+ HELP_EN['d'+x]='Only for this savings plan: from what age you withdraw money. Leave it empty to use the age from "Your goal". That way you can compare plans with different withdrawal ages. Example: 65.'});
+var INFO_EN={
+chart1:'Shows how your savings grow over time and shrink again once withdrawals start. Each line is a savings plan. "In today\'s euros" removes inflation so you can compare amounts with today\'s prices. "In future euros" shows amounts as they will appear in your account.',
+focus:'You can compare up to three savings plans. The "plan in focus" is the one the summary at the top, the recommendations and the range refer to. Select it by clicking a card.',
+cases:function(){return 'Nobody knows how markets will perform. "Weak", "Normal" and "Strong" are three assumptions for how much your savings grow per year on average: '+N('w1')+'%, '+N('m1')+'% and '+N('o1')+'% until withdrawals start. You can change them under "All settings".'},
+recs:'The recommendations are calculated for the selected plan. "Crisis case" means: weak market years plus a crash right when withdrawals start. If your goal holds there too, your plan is very safe.',
+chart2:'Shows for the selected plan how far outcomes can differ: the thick line is the normal path, the dashed lines are the weak and the strong path. The area in between is the range.',
+kpi1:'How much you have saved when withdrawals start (for the selected plan and market path).',
+kpi2:'How much your savings pay out each month in the first year. This is less than your desired income if a pension or side income is also paid.',
+kpi3:'How much is left when you withdraw your desired income until the age you set. "Runs out" means: the money does not last that long.',
+kpi4:'The highest monthly income (from savings plus pension) that lasts until the age you set, even in the crisis case. Crisis case = weak market years plus a crash right when withdrawals start. If this is above your desired income, your plan is very safe.'};
+function H(id){return (LANG==='en'?HELP_EN:HELP)[id]}
+function stressTextEn(){var c1=N('c1E'),c2=N('c2E'),lr=N('lostRate'),cp=$('crashPreset').value,ex=500000;
+ function after(v){return fM(ex*(1+v/100))}
+ function chg(v){return v<0?'lose '+nf(-v)+'%':'gain '+nf(v)+'%'}
+ if(cp==='none')return 'No crash is assumed. Note: the figure "This lasts even in the crisis case" always assumes weak market years plus a crash anyway.';
+ if(cp==='d0')return 'In the first year of withdrawals your ETFs '+chg(c1)+'. Example: 500,000 EUR in ETFs become '+after(c1)+', and you keep withdrawing anyway. Cash savings stay stable.';
+ if(cp==='d0b')return 'In the first year of withdrawals your ETFs '+chg(c1)+', and the year after another '+(c2<0?nf(-c2)+'% down':nf(c2)+'% up')+'. Example: 500,000 EUR in ETFs become first '+after(c1)+', then '+fM(ex*(1+c1/100)*(1+c2/100))+'. Cash savings stay stable.';
+ if(cp==='ld')return 'For ten years after withdrawals start, your ETF savings grow by only '+nf(lr)+'% per year. It is as if markets barely moved for a decade while you withdraw money.';
+ return 'Your ETFs '+chg(c1)+' at age '+nf(N('c1Age'))+' (set it under "All settings", field "Your own crash at age"). Example: 500,000 EUR in ETFs become '+after(c1)+'.'}
+var HELPS=[];
+function helpRefresh(){HELPS.forEach(function(x){x[0].textContent=H(x[1]);x[2].setAttribute('aria-label',T('Info zu ','Info on ')+getFirstText(x[3]))})}
+function applyLang(){document.documentElement.lang=LANG;document.title=T('Financial Life Planner','Financial Life Planner');
+ document.querySelectorAll('[data-en]').forEach(function(el){if(el.dataset.de===undefined)el.dataset.de=el.tagName==='OPTION'?el.textContent:getFirstText(el);var t=LANG==='en'?el.dataset.en:el.dataset.de;if(el.tagName==='OPTION')el.textContent=t;else setFirstText(el,t)});
+ CS[0].n=T('Schlecht','Weak');CS[1].n='Normal';CS[2].n=T('Gut','Strong');
+ helpRefresh();
+ document.querySelectorAll('#lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===LANG)});
+ var rb=$('resetBtn');if(rb)rb.textContent=T('Alles zurücksetzen','Reset everything')}
+function setLang(l){LANG=l;try{localStorage.setItem('flp.lang',l)}catch(e){}applyLang();if(RES.length)render()}
+// ---- Help texts (plain language: what to enter, which unit, one example) ----
+var HELP={age0:'Dein Alter heute in Jahren. Beispiel: 35.',
+start:'Alles, was du heute für später angespart hast: ETFs plus Tagesgeld, in Euro. Beispiel: 150000 (also 150.000 EUR).',
+cashPct:'Wie viel Prozent davon auf Tagesgeld oder Festgeld liegen. Der Rest zählt als ETFs (das sind Fonds, die viele Aktien auf einmal enthalten, zum Beispiel ein Welt-ETF). Beispiel: 10 bedeutet 10 % Tagesgeld und 90 % ETFs.',
+drawStart:'Ab diesem Alter lässt du dir jeden Monat Geld aus deinem Vermögen auszahlen. Spätestens dann hörst du auch auf zu sparen. Das ist der Standard für alle Sparpläne, außer ein Sparplan hat unten sein eigenes Alter. Beispiel: 60.',
+lifestyle:'Wie viel Geld du im Ruhestand jeden Monat insgesamt haben willst, nach Steuern, in heutigen Euro. Gemeint ist Geld aus deinem Vermögen UND deiner gesetzlichen Rente zusammen. Bis zum Rentenbeginn zahlt allein dein Vermögen, danach nur noch den Rest. Beispiel: 3000 mit 1200 Rente ab 67: Bis 67 zahlt dein Vermögen 3000, danach 1800.',
+pension:'Deine gesetzliche Rente pro Monat nach Steuern und Krankenversicherung, in heutigen Euro. Den Wert findest du in deiner Renteninformation. Keine Rente: 0. Beispiel: 1200.',
+pensionAge:'Ab diesem Alter bekommst du die gesetzliche Rente. Beispiel: 67.',
+crashPreset:'Prüft, ob dein Plan auch hält, wenn die Börse schlecht läuft. Wähle ein Szenario, dann ändern sich die Zahlen und Graphen. Was die gewählte Option genau bedeutet, steht direkt unter dem Auswahlfeld, mit einem Rechenbeispiel.',
+endAge:'Bis zu diesem Alter soll dein Geld reichen. Beispiel: 85.',
+basisE:'Wie viel Prozent von deinem heutigen ETF-Vermögen hast du selbst eingezahlt? Der Rest sind Gewinne, auf die beim Verkauf Steuern fällig werden. Beispiel: 70 bedeutet: Von 100.000 EUR in ETFs hast du 70.000 EUR eingezahlt und 30.000 EUR Gewinn.',
+cashRate:'Der Zins, den du pro Jahr auf dein Tagesgeld bekommst, in Prozent, vor Steuern (die Steuer rechnet die Seite selbst ab). Beispiel: 2.',
+inflation:'Um wie viel Prozent pro Jahr alles im Durchschnitt teurer wird. Damit rechnet die Seite Beträge in heutige Euro um, damit du sie mit heutigen Preisen vergleichen kannst. Beispiel: 2.',
+allowance:'So viel Gewinn pro Jahr bleibt für dich steuerfrei (der Sparerpauschbetrag). Beispiel: 1000 für Alleinstehende oder 2000 für Verheiratete mit gemeinsamem Vermögen.',
+partTime:'Geld, das du im Ruhestand nebenbei verdienst (zum Beispiel in Teilzeit), nach Steuern, pro Monat in heutigen Euro. Es senkt, was dein Vermögen auszahlen muss. Kein Nebenverdienst: 0. Beispiel: 1500.',
+partTimeUntil:'Bis zu diesem Alter verdienst du nebenbei Geld. Beispiel: 63.',
+mode:'"Nach Wunsch-Einkommen": Dein Vermögen zahlt so viel aus, dass du dein Wunsch-Einkommen bekommst (Normalfall). "Fester Prozentsatz vom Vermögen": Du entnimmst jedes Jahr einen festen Prozentsatz deines aktuellen Vermögens, egal wie viel du brauchst.',
+pctRate:'Nur wichtig bei "Fester Prozentsatz vom Vermögen": So viel Prozent deines Vermögens entnimmst du pro Jahr. Beispiel: 3,5 bedeutet: Bei 1.000.000 EUR Vermögen sind das 35.000 EUR pro Jahr.',
+c1Age:'Nur wichtig beim Börsencrash-Test "Börse bricht in einem Alter deiner Wahl ein": In diesem Alter fallen die Kurse. Beispiel: 60.',
+c1E:'Wie stark die ETF-Kurse im Crash-Jahr fallen, in Prozent. Ein Minus bedeutet Verlust. Beispiel: -35 bedeutet: 100.000 EUR sind danach nur noch 65.000 EUR wert.',
+c2E:'Wie sich die ETFs im Jahr nach dem Crash entwickeln, in Prozent. Nur wichtig beim Test "Börse bricht ein und fällt im Jahr danach weiter". Beispiel: -15 bedeutet ein weiteres Minus von 15 %.',
+lostRate:'Nur wichtig beim Test "10 Jahre lang kaum Wachstum": So viel Prozent wächst dein ETF-Vermögen in diesen 10 Jahren pro Jahr. Beispiel: 2.',
+w1:'Wie viel Prozent pro Jahr dein Vermögen bis zum Beginn der Auszahlungen im Durchschnitt wächst, wenn die Börse schlecht läuft. Das ist eine Annahme, keine Prognose. Beispiel: 5.',
+w2:'Wie viel Prozent pro Jahr dein Vermögen nach Beginn der Auszahlungen im Durchschnitt wächst, wenn die Börse schlecht läuft. Meist weniger als davor, weil man dann vorsichtiger anlegt. Beispiel: 3.',
+m1:'Wie viel Prozent pro Jahr dein Vermögen bis zum Beginn der Auszahlungen im Durchschnitt wächst, wenn die Börse normal läuft. Beispiel: 7.',
+m2:'Wie viel Prozent pro Jahr dein Vermögen nach Beginn der Auszahlungen im Durchschnitt wächst, wenn die Börse normal läuft. Beispiel: 5.',
+o1:'Wie viel Prozent pro Jahr dein Vermögen bis zum Beginn der Auszahlungen im Durchschnitt wächst, wenn die Börse gut läuft. Beispiel: 9.',
+o2:'Wie viel Prozent pro Jahr dein Vermögen nach Beginn der Auszahlungen im Durchschnitt wächst, wenn die Börse gut läuft. Beispiel: 7.'};
+['A','B','C'].forEach(function(x){
+ HELP['y'+x]='Wie viele Jahre ab heute du noch jeden Monat sparst. Beispiel: 10 bedeutet: Du sparst bis Alter 45, wenn du heute 35 bist.';
+ HELP['e'+x]='Ein zusätzlicher Betrag, den du neben dem Sparen pro Monat in ETFs einzahlst, zum Beispiel aus einem Bonus oder aus verkauften Mitarbeiter-Aktien (RSUs). Kein Extra: 0. Beispiel: 3000.';
+ HELP['f'+x]='Wie oft du den Extra-Betrag einzahlst: jährlich (alle 12 Monate), halbjährlich (alle 6 Monate) oder quartalsweise (alle 3 Monate). Der erste Betrag kommt nach dieser Zeitspanne. Beispiel: Quartalsweise mit 3000 EUR sind 12.000 EUR zusätzlich pro Jahr.';
+ HELP['d'+x]='Nur für diesen Sparplan: ab welchem Alter du dir Geld auszahlen lässt. Lässt du das Feld leer, gilt das Alter aus "Dein Ziel". So vergleichst du Pläne mit unterschiedlichem Auszahlungsbeginn. Beispiel: 65.';
+HELP['m'+x]='Betrag in Euro, den du jeden Monat in ETFs sparst, solange du sparst. Beispiel: 1500.'});
+// ---- Info for headings, switches and result cards ----
+var INFO={
+chart1:'Zeigt, wie dein Vermögen mit der Zeit wächst und nach Beginn der Auszahlungen wieder sinkt. Jede Linie ist ein Sparplan. "In heutigen Euro" rechnet die Preissteigerung heraus, damit du Beträge mit heutigen Preisen vergleichen kannst. "In Euro der Zukunft" zeigt die Beträge so, wie sie dann auf dem Konto stehen.',
+focus:'Du kannst bis zu drei Sparpläne vergleichen. Der "Plan im Fokus" ist der, auf den sich die Zusammenfassung oben, die Empfehlungen und die Spannbreite beziehen. Wähle ihn mit einem Klick auf eine Karte.',
+cases:function(){return 'Niemand kennt die Zukunft der Börse. "Schlecht", "Normal" und "Gut" sind drei Annahmen, wie viel dein Vermögen pro Jahr im Durchschnitt wächst: '+N('w1')+' %, '+N('m1')+' % und '+N('o1')+' % bis zum Auszahlungsbeginn. Du kannst die Werte unter "Alle Einstellungen" ändern.'},
+recs:'Die Empfehlungen sind für den gewählten Plan berechnet. "Krisenfall" heißt: schwache Börsenjahre plus ein Crash direkt zu Beginn der Auszahlungen. Hält dein Ziel auch dort, ist dein Plan sehr sicher.',
+chart2:'Zeigt für den gewählten Plan, wie weit die Entwicklung auseinanderliegen kann: Die dicke Linie ist der normale Verlauf, die gestrichelten Linien sind der schlechte und der gute Verlauf. Die Fläche dazwischen ist die Spannbreite.',
+kpi1:'So viel Vermögen hast du, wenn du mit den Auszahlungen beginnst (für den gewählten Plan und Börsenverlauf).',
+kpi2:'So viel zahlt dir dein Vermögen im ersten Jahr jeden Monat aus. Das ist weniger als dein Wunsch-Einkommen, wenn zusätzlich Rente oder Nebenverdienst gezahlt wird.',
+kpi3:'So viel Vermögen bleibt übrig, wenn du dir das Wunsch-Einkommen bis zum eingestellten Alter auszahlen lässt. "Aufgebraucht" heißt: Das Geld reicht nicht so lange.',
+kpi4:'Das höchste Monats-Einkommen (aus Vermögen plus Rente), das auch im Krisenfall bis zum eingestellten Alter reicht. Krisenfall = schwache Börsenjahre plus ein Crash direkt zu Beginn der Auszahlungen. Liegt der Wert über deinem Wunsch, ist dein Plan sehr sicher.'};
+function stressText(){if(LANG==='en')return stressTextEn();var c1=N('c1E'),c2=N('c2E'),lr=N('lostRate'),cp=$('crashPreset').value,ex=500000;
+ function after(v){return fM(ex*(1+v/100))}
+ function chg(v){return v<0?'verlieren '+nf(-v)+' %':'gewinnen '+nf(v)+' %'}
+ if(cp==='none')return 'Es wird kein Crash angenommen. Achtung: Die Zahl "Das reicht auch im Krisenfall" rechnet trotzdem immer mit schwachen Börsenjahren plus einem Crash.';
+ if(cp==='d0')return 'Im ersten Jahr der Auszahlungen '+chg(c1)+' deine ETFs. Beispiel: Aus 500.000 EUR in ETFs werden '+after(c1)+', und du lässt dir trotzdem weiter Geld auszahlen. Tagesgeld bleibt stabil.';
+ if(cp==='d0b')return 'Im ersten Jahr der Auszahlungen '+chg(c1)+' deine ETFs, im Jahr danach noch einmal '+(c2<0?nf(-c2)+' % Minus':nf(c2)+' % Plus')+'. Beispiel: Aus 500.000 EUR in ETFs werden erst '+after(c1)+', dann '+fM(ex*(1+c1/100)*(1+c2/100))+'. Tagesgeld bleibt stabil.';
+ if(cp==='ld')return 'Zehn Jahre lang wächst dein ETF-Vermögen nach Auszahlungsbeginn nur um '+nf(lr)+' % pro Jahr. Das ist, als käme die Börse ein Jahrzehnt lang kaum voran, während du Geld entnimmst.';
+ return 'Deine ETFs '+chg(c1)+' im Alter '+nf(N('c1Age'))+' (einstellbar unter "Alle Einstellungen", Feld "Eigener Börsencrash im Alter"). Beispiel: Aus 500.000 EUR in ETFs werden '+after(c1)+'.'}
+function stressNote(){$('stressNote').textContent=stressText()}
+function helpInit(){document.querySelectorAll('label').forEach(function(l){var inp=l.querySelector('input,select');if(!inp||!HELP[inp.id]||l.querySelector('.i'))return;
+ var row=document.createElement('span');row.className='lrow';while(l.firstChild&&l.firstChild!==inp)row.appendChild(l.firstChild);
+ var b=document.createElement('button');b.type='button';b.className='i';b.textContent='i';b.setAttribute('aria-label',T('Info zu ','Info on ')+row.textContent);row.appendChild(b);l.insertBefore(row,inp);
+ var h=document.createElement('div');h.className='help';h.hidden=true;h.textContent=H(inp.id);l.appendChild(h);HELPS.push([h,inp.id,b,l]);
+ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();h.hidden=!h.hidden;b.classList.toggle('on',!h.hidden)});
+ b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches){var r=b.getBoundingClientRect();tip(H(inp.id),r.left+r.width/2,r.top)}});
+ b.addEventListener('mouseleave',function(){tip('')})})}
+var pinned=null;
+function infoText(k){var v=(LANG==='en'?INFO_EN:INFO)[k];return typeof v==='function'?v():v}
+function showInfo(b,pin){var r=b.getBoundingClientRect();tip(infoText(b.getAttribute('data-info')),r.left+r.width/2,r.top);if(pin)pinned=b}
+function infoInit(){
+ document.addEventListener('mouseover',function(e){var b=e.target.closest&&e.target.closest('.i[data-info]');if(b&&!pinned&&matchMedia('(hover:hover)').matches)showInfo(b)});
+ document.addEventListener('mouseout',function(e){var b=e.target.closest&&e.target.closest('.i[data-info]');if(b&&!pinned)tip('')});
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.i[data-info]');
+  if(b){e.preventDefault();e.stopPropagation();if(pinned===b){pinned=null;tip('')}else{pinned=null;showInfo(b,true)}}
+  else if(pinned){pinned=null;tip('')}},true)}
+// ---- Rendering & controls ----
+function idx(o,a){var i=Math.round(a-o.age[0]);return Math.max(0,Math.min(o.age.length-1,i))}
+function infAt(p,mult){return Math.pow(1+p.inflation,mult)}
+function planDesc(i){var e=N(PL[i].e);return nf(N(PL[i].y))+T(' Jahre sparen · ',' years saving · ')+nf(N(PL[i].m))+T(' EUR pro Monat',' EUR per month')+(e>0?T(' · plus ',' · plus ')+nf(e)+' EUR '+freqName(st[PL[i].f]):'')+T(' · Auszahlung ab ',' · withdrawals from ')+planDraw(PL[i])}
+function kpis(){
+var r=RES[ui.plan][ui.cs],o=r.o,p=r.p,i=idx(o,p.drawStart),j=Math.min(o.age.length-1,i+1),L=o.age.length-1,R=ui.real,rob=RES[ui.plan].rob,fac=R?1:infAt(p,p.drawStart-p.age0);
+function oth(a,b){return R?T('in Euro der Zukunft: ','in future euros: ')+a:T('in heutigen Euro: ','in today\'s euros: ')+b}
+var rest=o.depletedAge!==null?'<span class="warn">'+T('Reicht nur bis ','Lasts only until ')+Math.floor(o.depletedAge)+'</span>':fMM(R?o.real[L]:o.nom[L]);
+var restN=o.depletedAge!==null?T('Das Vermögen reicht nicht bis Alter ','Savings do not last until age ')+p.endAge:oth(fMM(o.nom[L]),fMM(o.real[L]));
+var K=[[T('Vermögen bei Auszahlungsbeginn (Alter ','Savings when withdrawals start (age ')+p.drawStart+')',fMM(R?o.real[i]:o.nom[i]),oth(fMM(o.nom[i]),fMM(o.real[i])),'kpi1'],
+[T('Auszahlung aus dem Vermögen pro Monat','Monthly withdrawal from savings'),fM(R?o.drawRealM[j]:o.drawNomM[j]),oth(fM(o.drawNomM[j]),fM(o.drawRealM[j])),'kpi2'],
+[T('Übrig mit Alter ','Left at age ')+p.endAge,rest,restN,'kpi3'],
+[T('Das reicht auch im Krisenfall, pro Monat','This lasts even in the crisis case, per month'),fM(rob*fac),T('Einkommen aus Vermögen plus Rente. Dein Wunsch: ','Income from savings plus pension. Your goal: ')+fM(N('lifestyle')*fac),'kpi4']];
+$('kpis').innerHTML=K.map(function(k){return '<div class="kpi"><div class="l">'+k[0]+'<button type="button" class="i" data-info="'+k[3]+'" aria-label="Info">i</button></div><div class="v">'+k[1]+'</div><div class="n">'+k[2]+'</div></div>'}).join('')}
+function recsHtml(){$('recs').innerHTML=REC.slice(1).map(function(r){return '<div class="rec"><span class="dot '+r[0]+'"></span><div><b>'+r[1]+'</b>'+r[2]+'</div></div>'}).join('')}
+function table(){
+var R=ui.real,h='<tr><th>Plan</th><th>'+T('Vermögen bei Auszahlungsbeginn','Savings when withdrawals start')+'</th><th>'+T('Auszahlung pro Monat','Monthly withdrawal')+'</th><th>'+T('Übrig mit ','Left at ')+N('endAge')+'</th><th>'+T('Reicht im Krisenfall','Lasts in crisis case')+'</th></tr>';
+RES.forEach(function(rs,i){var r=rs[ui.cs],o=r.o,p=r.p,k=idx(o,p.drawStart),j=Math.min(o.age.length-1,k+1),L=o.age.length-1,fac=R?1:infAt(p,p.drawStart-p.age0),sel=i===ui.plan;
+h+='<tr'+(sel?' style="font-weight:600"':'')+'><td><span style="color:var('+PL[i].c+')">&#9632;</span> '+PL[i].n+'<div class="note" style="margin:0">'+planDesc(i)+'</div></td><td>'+fMM(R?o.real[k]:o.nom[k])+'</td><td>'+fM(R?o.drawRealM[j]:o.drawNomM[j])+'</td><td>'+(o.depletedAge!==null?'<span class="warn">'+T('reicht nur bis ','lasts only until ')+Math.floor(o.depletedAge)+'</span>':fMM(R?o.real[L]:o.nom[L]))+'</td><td>'+fM(rs.rob*fac)+'</td></tr>'});
+$('cmp').innerHTML=h;
+var cp=$('crashPreset');$('cmpNote').textContent=T('Börsenverlauf: ','Market path: ')+CS[ui.cs].n+'. '+T('Werte ','Values ')+(R?T('in heutigen Euro','in today\'s euros'):T('in Euro der Zukunft','in future euros'))+'. '+T('Börsencrash-Test: ','Market crash test: ')+cp.options[cp.selectedIndex].text+'. '+T('"Reicht im Krisenfall" = höchstes Netto-Einkommen pro Monat (aus Vermögen plus Rente), das auch bei schwachen Börsenjahren plus einem Crash zu Beginn der Auszahlungen bis Alter ','"Lasts in crisis case" = the highest monthly after-tax income (from savings plus pension) that lasts until age ')+N('endAge')+T(' reicht.',', even with weak market years plus a crash when withdrawals start.')}
+function setup(cv){var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight||260;cv.width=w*dpr;cv.height=h*dpr;var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);return {g:g,w:w,h:h}}
+function nice(max){var e=Math.pow(10,Math.floor(Math.log10(max/4||1))),m=max/4/e,s=m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10;return s*e}
+var H1=-1,H2=-1,G=null;
+function frame(cv,series,markers){
+ var S=setup(cv),g=S.g,L=58,Rr=10,T=12,B=24,W=S.w-L-Rr,Hh=S.h-T-B,max=1,a0=series[0].o.age[0],aE=series[0].o.age[series[0].o.age.length-1];
+ series.forEach(function(s){s.v.forEach(function(v){if(v>max)max=v})});
+ var step=nice(max),top=Math.ceil(max/step)*step,X=function(a){return L+(a-a0)/(aE-a0)*W},Y=function(v){return T+Hh-(v/top)*Hh};
+ g.font='11px -apple-system,sans-serif';g.textBaseline='middle';
+ for(var v=0;v<=top+1;v+=step){g.strokeStyle=css('--grid');g.lineWidth=1;g.beginPath();g.moveTo(L,Y(v));g.lineTo(L+W,Y(v));g.stroke();g.fillStyle=css('--text2');g.textAlign='right';g.fillText(ax(v),L-6,Y(v))}
+ g.textAlign='center';g.textBaseline='top';var xs=Math.max(1,Math.round((aE-a0)/6/5)*5);
+ for(var a=Math.ceil(a0/5)*5;a<=aE;a+=xs){g.fillStyle=css('--text2');g.fillText(a,X(a),T+Hh+6)}
+ g.setLineDash([3,3]);g.strokeStyle=css('--text2');g.lineWidth=1;g.fillStyle=css('--text2');
+ markers.forEach(function(m,i){if(m[0]>a0&&m[0]<aE){var x=X(m[0]);g.beginPath();g.moveTo(x,T);g.lineTo(x,T+Hh);g.stroke()}});
+ g.setLineDash([]);g.textBaseline='top';
+ markers.forEach(function(m,i){if(m[0]>a0&&m[0]<aE){var x=X(m[0]);g.textAlign=x>S.w-70?'right':'left';g.fillText(m[1],x+(g.textAlign==='left'?3:-3),T+2+i*12)}});
+ return {g:g,X:X,Y:Y,L:L,W:W,T:T,Hh:Hh,a0:a0,aE:aE,S:S}}
+function line(F,o,v,col,w,dash,alpha){var g=F.g;g.strokeStyle=col;g.lineWidth=w;g.globalAlpha=alpha||1;g.setLineDash(dash||[]);g.lineJoin='round';g.beginPath();
+ v.forEach(function(y,k){var px=F.X(o.age[k]),py=F.Y(y);k?g.lineTo(px,py):g.moveTo(px,py)});g.stroke();g.setLineDash([]);g.globalAlpha=1;
+ if(o.depletedAge!==null){g.fillStyle=col;g.beginPath();g.arc(F.X(o.depletedAge),F.Y(0),4,0,7);g.fill()}}
+function cross(F,h){if(h<0)return;var x=F.X(F.a0+h);F.g.strokeStyle=css('--text');F.g.lineWidth=1;F.g.beginPath();F.g.moveTo(x,F.T);F.g.lineTo(x,F.T+F.Hh);F.g.stroke()}
+function dotAt(F,o,v,h,col){var g=F.g;g.fillStyle=col;g.strokeStyle=css('--bg');g.lineWidth=2;g.beginPath();g.arc(F.X(o.age[h]),F.Y(v[h]),4.5,0,7);g.fill();g.stroke()}
+var F1=null,F2=null;
+function chart1(){
+ var key=ui.real?'real':'nom',ser=RES.map(function(rs){var o=rs[ui.cs].o;return {o:o,v:o[key]}}),p=RES[ui.plan][ui.cs].p;
+ var F=frame($('c1'),ser,[[p.pensionAge,T('Rente','Pension')]]);F1=F;
+ RES.forEach(function(rs,i){var o=rs[ui.cs].o,sel=i===ui.plan;line(F,o,o[key],css(PL[i].c),sel?3:1.75,null,sel?1:.8);
+  var d=rs[ui.cs].p.drawStart,k=idx(o,d);F.g.fillStyle=css('--bg');F.g.strokeStyle=css(PL[i].c);F.g.lineWidth=2;F.g.beginPath();F.g.arc(F.X(d),F.Y(o[key][k]),4,0,7);F.g.fill();F.g.stroke()});
+ if(H1>=0){cross(F,H1);RES.forEach(function(rs,i){var o=rs[ui.cs].o;dotAt(F,o,o[key],H1,css(PL[i].c))})}}
+function chart2(){
+ var key=ui.real?'real':'nom',rs=RES[ui.plan],col=css(PL[ui.plan].c),p=rs[1].p,ser=rs.map(function(r){return {o:r.o,v:r.o[key]}});
+ var F=frame($('c2'),ser,[[p.contribEndAge,T('Sparen endet','Saving ends')],[p.drawStart,T('Auszahlung','Withdrawals')],[p.pensionAge,T('Rente','Pension')]]);F2=F;var g=F.g,w=rs[0].o,op=rs[2].o;
+ g.globalAlpha=.16;g.fillStyle=col;g.beginPath();op[key].forEach(function(v,k){var x=F.X(op.age[k]),y=F.Y(v);k?g.lineTo(x,y):g.moveTo(x,y)});
+ for(var k=w[key].length-1;k>=0;k--)g.lineTo(F.X(w.age[k]),F.Y(w[key][k]));g.closePath();g.fill();g.globalAlpha=1;
+ line(F,w,w[key],col,1.75,[4,3]);line(F,op,op[key],col,1.75,[4,3]);line(F,rs[1].o,rs[1].o[key],col,3);
+ if(H2>=0){cross(F,H2);rs.forEach(function(r){dotAt(F,r.o,r.o[key],H2,col)})}}
+function legends(){
+$('leg1').innerHTML='<span>'+T('Kreis = Auszahlungsbeginn · Punkt unten = Vermögen aufgebraucht · dicke Linie = gewählter Plan','Circle = withdrawals start · dot at the bottom = savings run out · thick line = selected plan')+'</span>';
+$('leg2').innerHTML='<span><i style="background:var('+PL[ui.plan].c+')"></i>'+T('Normal (Linie)','Normal (line)')+'</span><span>'+T('gestrichelt = Schlecht und Gut · Fläche = Spannbreite','dashed = Weak and Strong · area = range')+'</span>'}
+function verdict(){
+var r=RES[ui.plan],p=r[1].p,o=r[1].o,tg=N('lifestyle'),rob=r.rob,mid=r[1].max,tier=rob>=tg?'g':(mid>=tg?'y':'r'),i=idx(o,p.drawStart),pct=nf(Math.round(rob/tg*100)),h,s,sure,K=krise(),pc=T(' %','%');
+if(tier==='g'){h=PL[ui.plan].n+T(': Dein Ziel hält auch im Krisenfall',': Your goal holds even in the crisis case');s=T('Ab Alter '+p.drawStart+' kannst du bis Alter '+p.endAge+' jeden Monat '+fM(tg)+' bekommen (Vermögen plus Rente), auch wenn die Börse schlecht läuft.','From age '+p.drawStart+' to '+p.endAge+' you can get '+fM(tg)+' every month (savings plus pension), even if markets do badly.');sure=T('Auch im Krisenfall ('+K+') wären bis zu '+fM(rob)+' pro Monat möglich, also '+fM(rob-tg)+' mehr als dein Wunsch.','Even in the crisis case ('+K+') up to '+fM(rob)+' per month would be possible, '+fM(rob-tg)+' more than your goal.')}
+else if(tier==='y'){h=PL[ui.plan].n+T(': Nur im Normalfall gedeckt',': Only covered in the normal case');s=T('Im Krisenfall reicht es nur für '+fM(rob)+' pro Monat, das sind '+pct+' % deines Wunsch-Einkommens von '+fM(tg)+'.','In the crisis case it only covers '+fM(rob)+' per month, that is '+pct+'% of your desired income of '+fM(tg)+'.');sure=T('Im Normalfall ('+N('m1')+' % Rendite pro Jahr) reicht es für bis zu '+fM(mid)+', im Krisenfall ('+K+') nur für '+fM(rob)+'.','In the normal case ('+N('m1')+'% return per year) it covers up to '+fM(mid)+', in the crisis case ('+K+') only '+fM(rob)+'.')}
+else{h=PL[ui.plan].n+T(': Ziel nicht gedeckt',': Goal not covered');s=T('Selbst im Normalfall reicht das Vermögen nur für '+fM(mid)+' pro Monat (Wunsch: '+fM(tg)+').','Even in the normal case your savings only cover '+fM(mid)+' per month (goal: '+fM(tg)+').');sure=T('Normalfall: '+fM(mid)+', Krisenfall: '+fM(rob)+', dein Wunsch: '+fM(tg)+' pro Monat.','Normal case: '+fM(mid)+', crisis case: '+fM(rob)+', your goal: '+fM(tg)+' per month.')}
+var nx=REC[1]?REC[1][1]+': '+REC[1][2]:'';
+var lines=[[T('Dein Ergebnis','Your result'),T('Mit Alter '+p.drawStart+' hast du im Normalfall ca. '+fMM(o.real[i])+' (in heutigen Euro). Zusammen mit der Rente reicht das bis Alter '+p.endAge+' für bis zu '+fM(mid)+' pro Monat.','At age '+p.drawStart+' you have about '+fMM(o.real[i])+' in the normal case (in today\'s euros). Together with your pension that covers up to '+fM(mid)+' per month until age '+p.endAge+'.')],[T('Wie sicher','How safe'),sure],[T('Nächster Schritt','Next step'),nx]];
+$('verdict').innerHTML='<span class="dot '+tier+'"></span><div><div class="eyebrow">'+T('In Kürze','In short')+'</div><div class="vt">'+h+'</div><div class="vs">'+s+'</div></div>';$('ex').innerHTML=lines.map(function(l){return '<div><b>'+l[0]+'</b>'+l[1]+'</div>'}).join('')}
+function sums(){PL.forEach(function(p,i){var e=$('pd'+i);if(e)e.textContent=nf(N(p.y))+T(' J. · ',' yrs · ')+nf(N(p.m))+T(' EUR / Mon.',' EUR / mo.')+(N(p.e)>0?' + Extra':'')+T(' · ab ',' · from ')+planDraw(p);var dx=$(p.d);if(dx)dx.placeholder=T('wie oben: ','as above: ')+nf(N('drawStart'));var f=$('fb'+i);if(f)f.textContent=i===ui.plan?T('Im Fokus','In focus'):''})}
+function planSel(){$('plansel').innerHTML=PL.map(function(p,i){return '<label class="pr'+(i===ui.plan?' on':'')+'"><input type="radio" name="planfocus" value="'+i+'"'+(i===ui.plan?' checked':'')+'><span class="rc"></span><b><i style="background:var('+p.c+')"></i>'+p.n+'</b><small>'+planDesc(i)+'</small></label>'}).join('')}
+function assume(){var k=CS[ui.cs].k;$('assume').textContent=T('Annahmen (','Assumptions (')+CS[ui.cs].n+'): '+N(k+'1')+T(' % Rendite pro Jahr bis zum Auszahlungsbeginn, ','% return per year until withdrawals start, ')+N(k+'2')+T(' % danach · Preissteigerung ','% afterwards · inflation ')+N('inflation')+T(' % pro Jahr · Steuer 26,375 % auf Gewinne (bei ETFs zu 30 % steuerfrei) · Tagesgeld ','% per year · tax 26.375% on gains (30% tax-free for ETFs, German rules) · cash ')+N('cashRate')+T(' % Zins vor Steuer · gesetzliche Krankenversicherung, keine Kirchensteuer. "In heutigen Euro" rechnet die Preissteigerung heraus, "In Euro der Zukunft" nicht.','% interest before tax · statutory health insurance, no church tax. "In today\'s euros" removes inflation, "In future euros" does not.')}
+function split(){var tg=N('lifestyle'),pe=N('pension'),pa=N('pensionAge'),pt=N('partTime'),d=planDraw(PL[ui.plan]),after=Math.max(0,tg-pe),t,pn=T('Bei ','For ')+PL[ui.plan].n+T(' (im Fokus): ',' (in focus): ');
+if(d>=pa)t=pn+T('Ab Alter '+d+' zahlt die Rente schon '+fM(Math.min(pe,tg))+' pro Monat. Dein Vermögen zahlt den Rest: '+fM(after)+' pro Monat.','From age '+d+' your pension already pays '+fM(Math.min(pe,tg))+' per month. Your savings pay the rest: '+fM(after)+' per month.');
+else t=pn+T('Ab Alter '+d+' zahlt dein Vermögen '+fM(tg)+' pro Monat. Ab Alter '+pa+' übernimmt die Rente '+fM(Math.min(pe,tg))+' davon, dein Vermögen zahlt dann nur noch '+fM(after)+'. Alle Beträge in heutigen Euro.','From age '+d+' your savings pay '+fM(tg)+' per month. From age '+pa+' your pension covers '+fM(Math.min(pe,tg))+' of that, and your savings only pay '+fM(after)+'. All amounts in today\'s euros.');
+if(pt>0)t+=T(' Dein Nebenverdienst von '+fM(pt)+' (bis Alter '+N('partTimeUntil')+') senkt die Zahlung aus dem Vermögen zusätzlich.',' Your side income of '+fM(pt)+' (until age '+N('partTimeUntil')+') lowers the payout from savings further.');
+$('split').textContent=t}
+function assets(){var s=N('start'),c=N('cashPct');$('assets').textContent='= '+fM(s*c/100)+T(' Tagesgeld und ',' cash and ')+fM(s*(100-c)/100)+T(' in ETFs (Aktienfonds). Dein Sparen fließt immer in ETFs. Ausgezahlt wird zuerst aus dem Tagesgeld.',' in ETFs (equity funds). Your savings always go into ETFs. Withdrawals come from cash first.')}
+function render(){assets();planSel();split();stressNote();assume();verdict();kpis();recsHtml();table();legends();chart1();chart2();segs();sums()}
+function tip(html,x,y){var t=$('tip');if(!html){t.style.display='none';return}t.innerHTML=html;t.style.display='block';var w=t.offsetWidth;t.style.left=Math.max(6,Math.min(innerWidth-w-6,x-w/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
+function hook(id,getF,setH,rowsFn){
+ var cv=$(id);
+ function mv(e){var F=getF();if(!F)return;var r=cv.getBoundingClientRect(),a=F.a0+((e.clientX-r.left-F.L)/F.W)*(F.aE-F.a0),n=RES[0][0].o.age.length,i=Math.max(0,Math.min(n-1,Math.round(a-F.a0)));
+  setH(i);chart1();chart2();tip('<b>'+T('Alter ','Age ')+(F.a0+i)+'</b><br>'+rowsFn(i),e.clientX,r.top+10)}
+ function lv(){setH(-1);chart1();chart2();tip('')}
+ cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);cv.addEventListener('pointerleave',lv);
+ cv.addEventListener('pointerup',function(e){if(e.pointerType==='touch')setTimeout(lv,1500)})}
+function segs(){
+$('segMode').innerHTML='<button data-s="m0" class="'+(!ui.adv?'on':'')+'">'+T('Einfach','Simple')+'</button><button data-s="m1" class="'+(ui.adv?'on':'')+'">'+T('Alle Einstellungen','All settings')+'</button>';
+$('segCase').innerHTML=CS.map(function(c,i){return '<button data-s="c'+i+'" class="'+(i===ui.cs?'on':'')+'">'+c.n+'</button>'}).join('');
+$('segReal').innerHTML='<button data-s="r1" class="'+(ui.real?'on':'')+'">'+T('In heutigen Euro','In today\'s euros')+'</button><button data-s="r0" class="'+(!ui.real?'on':'')+'">'+T('In Euro der Zukunft','In future euros')+'</button>';
+document.body.classList.toggle('advanced',ui.adv)}
+function fill(){KEYS.forEach(function(k){var e=$(k);if(e)e.value=st[k]})}
+var tmr;function schedule(){clearTimeout(tmr);tmr=setTimeout(go,220)}
+function go(){try{$('err').style.display='none';compute();render();save()}catch(e){$('err').style.display='block';$('err').textContent=T('Fehler: ','Error: ')+e.message}}
+function init(){
+ var nj=$('nojs');if(nj)nj.style.display='none';
+ $('plans').innerHTML=PL.map(function(p,i){return '<details class="plan" data-pi="'+i+'"'+(i===0?' open':'')+'><summary><span style="color:var('+p.c+')">&#9632;</span> '+p.n+'<span class="fb" id="fb'+i+'"></span><small id="pd'+i+'"></small></summary><div class="grid"><label data-en="Years of saving">Jahre sparen<input id="'+p.y+'" type="number" inputmode="numeric"></label><label data-en="Saving per month (EUR)">Sparen pro Monat (EUR)<input id="'+p.m+'" type="number" inputmode="numeric"></label><label data-en="Extra payment (EUR)">Extra-Einzahlung (EUR)<input id="'+p.e+'" type="number" inputmode="numeric"></label><label data-en="How often?">Wie oft?<select id="'+p.f+'"><option value="12" data-en="Yearly">Jährlich</option><option value="6" data-en="Half-yearly">Halbjährlich</option><option value="3" data-en="Quarterly">Quartalsweise</option></select></label><label class="full" data-en="Own withdrawal age (empty = as above)">Eigenes Auszahlungsalter (leer = wie oben)<input id="'+p.d+'" type="number" inputmode="numeric"></label></div></details>'}).join('');helpInit();infoInit();
+ var rb=document.createElement('button');rb.className='chip';rb.id='resetBtn';rb.textContent=T('Alles zurücksetzen','Reset everything');rb.onclick=function(){Object.assign(st,DEF);fill();schedule()};$('advBox').appendChild(rb);
+ document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-s]');var s=el&&el.getAttribute('data-s');if(!s)return;var t=s[0],v=+s.slice(1);
+  if(t==='m')ui.adv=!!v;else if(t==='p')ui.plan=v;else if(t==='c')ui.cs=v;else if(t==='r')ui.real=!!v;
+  save();if(t==='m')segs();else{render()}});
+ KEYS.forEach(function(k){var e=$(k);if(!e)return;e.addEventListener('input',function(){var v=e.value;st[k]=STR[k]?v:(v===''||isNaN(+v)?st[k]:+v);schedule()})});
+ hook('c1',function(){return F1},function(i){H1=i},function(i){var key=ui.real?'real':'nom';return RES.map(function(rs,k){return '<span style="color:var('+PL[k].c+')">&#9632;</span> '+PL[k].n+': '+fMM(rs[ui.cs].o[key][i])}).join('<br>')});
+ hook('c2',function(){return F2},function(i){H2=i},function(i){var key=ui.real?'real':'nom',rs=RES[ui.plan];return CS.map(function(c,k){return c.n+': '+fMM(rs[k].o[key][i])}).join('<br>')});
+ var hi=$('hint');try{if(localStorage.getItem('flp.seen'))hi.hidden=true}catch(e){}
+document.addEventListener('input',function(){if(!hi.hidden){hi.hidden=true;try{localStorage.setItem('flp.seen','1')}catch(e){}}});
+$('bnav').addEventListener('click',function(e){var g=e.target.getAttribute('data-go');if(g)$(g).scrollIntoView({behavior:'smooth',block:'start'})});
+$('plansel').addEventListener('change',function(e){var v=e.target.value;if(v===undefined)return;ui.plan=+v;save();render()});
+document.addEventListener('focusin',function(e){var d=e.target.closest&&e.target.closest('details.plan');if(d){var pi=+d.getAttribute('data-pi');if(pi!==ui.plan){ui.plan=pi;save();render()}}});
+$('plans').addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('details.plan>summary');if(s){var pi=+s.parentNode.getAttribute('data-pi');if(pi!==ui.plan){ui.plan=pi;save();render()}}});
+applyLang();
+$('lang').addEventListener('click',function(e){var l=e.target.getAttribute&&e.target.getAttribute('data-l');if(l&&l!==LANG)setLang(l)});
+fill();segs();go();
+ var rs;addEventListener('resize',function(){clearTimeout(rs);rs=setTimeout(function(){try{chart1();chart2()}catch(e){}},80)});
+ if(matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){try{chart1();chart2()}catch(e){}})}
+window.addEventListener('error',function(e){var x=$('err');if(x){x.style.display='block';x.textContent=T('Fehler: ','Error: ')+e.message}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+</script></body></html>
