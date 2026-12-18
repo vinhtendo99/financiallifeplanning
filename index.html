@@ -97,6 +97,12 @@ canvas{height:340px}
 @media (max-width:600px){.plansel{grid-template-columns:1fr}.pr{flex-direction:row;align-items:center;gap:10px;padding:13px 12px 13px 40px}.pr .rc{top:50%;margin-top:-9px}.pr b{white-space:nowrap}.pr small{margin-left:auto;text-align:right}}
 .fb{font-size:10px;background:var(--accent);color:#fff;border-radius:8px;padding:2px 7px;font-weight:700;margin-left:6px}.fb:empty{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.lang{flex:0 0 auto;margin:10px 0 0}.lang button{padding:7px 12px}
+.quick{display:flex;justify-content:space-between;align-items:center;gap:12px}.quick .chip{margin:0;flex:0 0 auto}.qt{font-size:14px;line-height:1.4}
+.step{background:var(--accent);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.4;margin-bottom:10px}
+.cta{display:block;width:100%;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:17px;padding:15px;border-radius:14px;margin-top:16px;cursor:pointer}
+.stepOnly{display:none}
+@media (max-width:959px){body.onboard .side{order:-1}body.onboard .stepOnly{display:block}body.onboard #quick{display:none}body.onboard .bnav{display:none}body.onboard #hint{display:none}body.onboard #goRes{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.25)}}
+@media (min-width:960px){#quick{display:none}}
 </style>
 </head>
 <body>
@@ -108,6 +114,7 @@ canvas{height:340px}
 <div id="err"></div>
 <div class="app">
 <main class="results" id="res">
+<section class="card quick" id="quick"><div><div class="eyebrow" data-en="Your inputs">Deine Angaben</div><div id="quickTxt" class="qt"></div></div><button type="button" class="chip" id="editBtn" data-en="Change">Ändern</button></section>
 <section class="card col">
 <div class="verdict" id="verdict"></div>
 <div class="ex" id="ex"></div>
@@ -126,6 +133,7 @@ canvas{height:340px}
 <section class="card"><h2 style="margin-bottom:6px" data-en="Numbers compared">Zahlen im Vergleich</h2><div style="overflow-x:auto"><table id="cmp"></table></div><p class="note" id="cmpNote"></p></section>
 </main>
 <aside class="side card" id="side">
+<div class="step stepOnly" id="stepHead" data-en="Step 1 of 2: Enter your numbers. The &quot;i&quot; explains each field. You can fine-tune everything later.">Schritt 1 von 2: Gib deine Zahlen ein. Das "i" erklärt jedes Feld. Feinheiten kannst du später anpassen.</div>
 <div class="seg" id="segMode"></div>
 <details class="sec" open><summary data-en="1 · Your start">1 · Dein Start</summary><div class="grid">
 <label data-en="Age today">Alter heute<input id="age0" type="number" inputmode="numeric"></label>
@@ -172,6 +180,7 @@ canvas{height:340px}
 </div>
 <p class="note" data-en="Tax: 26.375% on gains (German rules); for ETFs 30% of the gains are tax-free; interest on cash savings is fully taxed. Statutory health insurance, no church tax. Enter pension and side income after tax.">Steuer: 26,375 % auf Gewinne, bei ETFs sind 30 % davon steuerfrei, Zinsen auf Tagesgeld werden voll versteuert. Gesetzliche Krankenversicherung, keine Kirchensteuer. Rente und Nebenverdienst bitte netto eingeben.</p>
 </details>
+<button type="button" class="cta stepOnly" id="goRes" data-en="Step 2: Show my result">Schritt 2: Mein Ergebnis anzeigen</button>
 </aside>
 </div>
 <p class="note" data-en="A model, not financial advice. Returns are assumptions, not forecasts. Saving stops no later than when withdrawals begin. &quot;Crisis case&quot; = weak market years plus a crash right when withdrawals start.">Modell, keine Anlageberatung. Renditen sind Annahmen, keine Prognosen. Das Sparen endet spätestens, wenn die Auszahlungen beginnen. "Krisenfall" = schwache Börsenjahre plus ein Crash direkt zu Beginn der Auszahlungen.</p>
@@ -537,7 +546,9 @@ else t=pn+T('Ab Alter '+d+' zahlt dein Vermögen '+fM(tg)+' pro Monat. Ab Alter 
 if(pt>0)t+=T(' Dein Nebenverdienst von '+fM(pt)+' (bis Alter '+N('partTimeUntil')+') senkt die Zahlung aus dem Vermögen zusätzlich.',' Your side income of '+fM(pt)+' (until age '+N('partTimeUntil')+') lowers the payout from savings further.');
 $('split').textContent=t}
 function assets(){var s=N('start'),c=N('cashPct');$('assets').textContent='= '+fM(s*c/100)+T(' Tagesgeld und ',' cash and ')+fM(s*(100-c)/100)+T(' in ETFs (Aktienfonds). Dein Sparen fließt immer in ETFs. Ausgezahlt wird zuerst aus dem Tagesgeld.',' in ETFs (equity funds). Your savings always go into ETFs. Withdrawals come from cash first.')}
-function render(){assets();planSel();split();stressNote();assume();verdict();kpis();recsHtml();table();legends();chart1();chart2();segs();sums()}
+function quick(){$('quickTxt').textContent=T(N('age0')+' Jahre · '+fM(N('start'))+' Vermögen · Wunsch '+fM(N('lifestyle'))+' pro Monat ab '+Math.round(N('drawStart')),'Age '+N('age0')+' · '+fM(N('start'))+' saved · goal '+fM(N('lifestyle'))+' per month from '+Math.round(N('drawStart')))}
+function endOnboard(){document.body.classList.remove('onboard');try{localStorage.setItem('flp.onboarded','1')}catch(e){}window.scrollTo({top:0,behavior:'smooth'})}
+function render(){quick();assets();planSel();split();stressNote();assume();verdict();kpis();recsHtml();table();legends();chart1();chart2();segs();sums()}
 function tip(html,x,y){var t=$('tip');if(!html){t.style.display='none';return}t.innerHTML=html;t.style.display='block';var w=t.offsetWidth;t.style.left=Math.max(6,Math.min(innerWidth-w-6,x-w/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 function hook(id,getF,setH,rowsFn){
  var cv=$(id);
@@ -571,6 +582,9 @@ $('plansel').addEventListener('change',function(e){var v=e.target.value;if(v===u
 document.addEventListener('focusin',function(e){var d=e.target.closest&&e.target.closest('details.plan');if(d){var pi=+d.getAttribute('data-pi');if(pi!==ui.plan){ui.plan=pi;save();render()}}});
 $('plans').addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('details.plan>summary');if(s){var pi=+s.parentNode.getAttribute('data-pi');if(pi!==ui.plan){ui.plan=pi;save();render()}}});
 applyLang();
+var onb=false;try{onb=!localStorage.getItem('flp.onboarded')&&!localStorage.getItem('flp.v6')}catch(e){}if(onb&&matchMedia('(max-width:959px)').matches)document.body.classList.add('onboard');
+$('goRes').addEventListener('click',endOnboard);
+$('editBtn').addEventListener('click',function(){$('side').scrollIntoView({behavior:'smooth',block:'start'})});
 $('lang').addEventListener('click',function(e){var l=e.target.getAttribute&&e.target.getAttribute('data-l');if(l&&l!==LANG)setLang(l)});
 fill();segs();go();
  var rs;addEventListener('resize',function(){clearTimeout(rs);rs=setTimeout(function(){try{chart1();chart2()}catch(e){}},80)});
