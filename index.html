@@ -675,7 +675,7 @@ html.pure #expCard .expb .chip{min-height:50px}
 <li><b>Not included:</b> church tax, exact income tax on pension and rent (flat deduction), contribution ceiling for voluntarily insured members, distributing ETFs, exchange rates, bonds and single stocks as separate asset classes, inheritance, property value, the Altersvorsorgedepot.</li>
 <li><b>As of:</b> December 2026.</li></ol></div>
 </details></section>
-<p class="ver" id="ver">Version 0.70 · 18.12.2026</p>
+<p class="ver" id="ver">Version 0.71 · 18.12.2026</p>
 </div>
 <section id="printSum" class="printonly"></section>
 <div id="expBack"></div><section class="card" id="expCard"><div class="exh"><h2 data-en="Save or share your plan">Plan speichern oder teilen</h2><button type="button" class="xbtn" id="expClose" aria-label="Schließen">×</button></div><p class="note" data-en="The link contains your inputs. Bookmark it or send it to someone. For a check by an AI assistant (ChatGPT, Claude, Gemini), copy the summary.">Der Link enthält deine Eingaben. Leg ihn als Lesezeichen ab oder schick ihn weiter. Für eine Prüfung durch eine KI (ChatGPT, Claude, Gemini) kopierst du die Zusammenfassung.</p>
@@ -1156,7 +1156,9 @@ function doCsv(){var de=LANG!=='en',sep=de?';':',',L=[];function row(a){L.push(a
  expMsg(T('Datei "financial-life-planner.csv" gespeichert. Sie öffnet sich in Excel, Numbers oder Google Tabellen.','File "financial-life-planner.csv" saved. It opens in Excel, Numbers or Google Sheets.'))}
 function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
-function shareUrl(){var o={};KEYS.forEach(function(k){if(String(st[k])!==String(DEF[k]))o[k]=st[k]});o._p=ui.plan;return location.href.split('#')[0]+'#p='+b64e(JSON.stringify(o))}
+var LINKV=1;
+// Links carry ALL values (not only changes), so later default changes never alter an old link
+function shareUrl(){var o={_v:LINKV};KEYS.forEach(function(k){o[k]=st[k]});o._p=ui.plan;return location.href.split('#')[0]+'#p='+b64e(JSON.stringify(o))}
 function doLink(){var u=shareUrl(),warn=T(' Der Link enthält deine Eingaben: Wer ihn bekommt, sieht deine Zahlen. Gespeichert wird nichts auf einem Server.',' The link contains your inputs: anyone who gets it sees your numbers. Nothing is stored on a server.');
  if(navigator.share&&matchMedia('(max-width:959px)').matches){navigator.share({title:'Financial Life Planner',url:u}).then(function(){expMsg(T('Link geteilt.','Link shared.')+warn)}).catch(function(){})}
  else if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){expMsg(T('Link kopiert.','Link copied.')+warn)},function(){prompt(T('Link kopieren:','Copy link:'),u)})}
