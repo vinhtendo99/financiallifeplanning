@@ -453,13 +453,33 @@ html.pure .pswitch button.on{background:color-mix(in srgb,var(--accent) 12%,tran
 html.pure .pswitch b.pc-r{color:#ff6961}html.pure .pswitch b.pc-o{color:#ffb340}html.pure .pswitch b.pc-y{color:#ffd60a}html.pure .pswitch b.pc-g{color:#30d158}
 html.pure.plight .pswitch b.pc-r{color:#d70015}html.pure.plight .pswitch b.pc-o{color:#b35000}html.pure.plight .pswitch b.pc-y{color:#8a5a00}html.pure.plight .pswitch b.pc-g{color:#1a7f3c}
 @media (max-width:600px){html.pure .pswitch button{font-size:13px;padding:6px 8px;gap:6px}}
+
+/* ---- Intro + mobile bottom sheet for inputs ---- */
+html.pure .sub{margin-bottom:var(--sp-1)}
+.privl{font-size:12px;color:var(--text2);margin:0 0 var(--sp-4)}
+.shh{display:none}
+@media (max-width:959px){
+ #hint{display:none!important}
+ html.pure .side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;max-height:none;height:64dvh;overflow:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;background:var(--bg);
+  box-shadow:0 -12px 40px rgba(0,0,0,.22),inset 0 1px 0 var(--line);padding:0 var(--sp-3) calc(env(safe-area-inset-bottom) + 28px);transform:translateY(105%);visibility:hidden;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;-webkit-mask-image:none;mask-image:none}
+ html.pure body.sheet .side{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
+ html.pure .shh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:3;background:var(--bg);padding:18px 0 10px;margin:0 0 var(--sp-2);border-bottom:1px solid var(--line)}
+ html.pure .shh b{font-size:17px}
+ html.pure .shh .chip{margin:0;min-height:40px;padding:8px 18px;background:var(--fill);color:#fff;box-shadow:none}
+ .grab{position:absolute;left:50%;top:6px;width:38px;height:5px;border-radius:3px;background:var(--text2);opacity:.35;transform:translateX(-50%)}
+ html.pure body.sheet .bnav{display:none}
+ html.pure #quick{display:flex}
+}
+html.pure #quick .chip{background:var(--fill);color:#fff;box-shadow:none}
+html.pure #quick{flex-direction:column;align-items:stretch;gap:var(--sp-3)}html.pure #quick .chip{width:100%;min-height:48px}html.pure #quick .qt{font-size:15px;line-height:1.45}
 </style>
 
 </head>
 <body>
 <div class="wrap">
 <div class="top"><h1>Financial Life Planner</h1><div class="topr"><button type="button" class="chip topx" id="goExp" data-en="Save & share">Speichern & teilen</button><div class="seg lang dsg" id="dsg" role="group" aria-label="Design"><button data-d="pure plight" data-en="Light">Hell</button><button data-d="pure" data-en="Dark">Dunkel</button></div><div class="seg lang" id="lang" role="group" aria-label="Sprache / Language"><button data-l="de">DE</button><button data-l="en">EN</button></div></div></div>
-<p class="sub" data-en="How much wealth will you build, how much can you withdraw later, and does your plan hold up when markets are bad? Everything you enter stays on your device.">Wie viel Vermögen baust du auf, wie viel Geld kannst du dir später auszahlen lassen, und hält dein Plan auch in schlechten Börsenzeiten? Alle Eingaben bleiben auf deinem Gerät.</p>
+<p class="sub" data-en="Calculates whether your savings and savings plans cover the income you want in retirement. Enter your age, your savings, your monthly savings rate and your desired retirement income. The result updates instantly.">Rechnet durch, ob dein Erspartes und deine Sparpläne für dein gewünschtes Einkommen im Ruhestand reichen. Trag dein Alter, dein Erspartes, deine monatliche Sparrate und dein gewünschtes Einkommen im Ruhestand ein. Das Ergebnis aktualisiert sich sofort.</p><p class="privl" data-en="All inputs stay on your device.">Alle Eingaben bleiben auf deinem Gerät.</p>
 <div id="nojs"><b>Diese Seite braucht einen Browser mit JavaScript.</b> Dateivorschauen (Slack, Mail, "Dateien"-App, Quick Look) führen sie nicht aus und zeigen sie leer. Öffne sie in Safari oder Chrome.<br><br><b>This page needs a browser with JavaScript.</b> File previews (Slack, Mail, Files app, Quick Look) do not run it and show it empty. Open it in Safari or Chrome.</div>
 <div id="hint" class="hint" data-en="You are seeing example values. Replace them with your own numbers in &quot;Your start&quot;, &quot;Your goal&quot; and &quot;Savings plans&quot;. A short note under each field explains what is meant.">Du siehst Beispielwerte. Ersetze sie in den Feldern "Dein Start", "Dein Ziel" und "Sparpläne" durch deine eigenen Zahlen. Unter jedem Feld steht kurz, was gemeint ist.</div>
 <div id="err"></div>
@@ -491,7 +511,7 @@ html.pure.plight .pswitch b.pc-r{color:#d70015}html.pure.plight .pswitch b.pc-o{
 <h2 style="margin:14px 0 6px" data-en="Numbers compared">Zahlen im Vergleich</h2><div style="overflow-x:auto"><table id="cmp"></table></div><p class="note" id="cmpNote"></p>
 </details></section>
 </main>
-<aside class="side card" id="side">
+<aside class="side card" id="side"><div class="shh" id="shh"><span class="grab"></span><b data-en="Your values">Deine Werte</b><button type="button" class="chip" id="sheetDone" data-en="Done">Fertig</button></div>
 <div class="step stepOnly" id="stepHead" data-en="Step 1 of 2: Enter your numbers. The &quot;i&quot; explains each field. You can fine-tune everything later.">Schritt 1 von 2: Gib deine Zahlen ein. Das "i" erklärt jedes Feld. Feinheiten kannst du später anpassen.</div>
 <div class="seg" id="segMode"></div>
 <div id="valBanner" class="valb" hidden></div>
@@ -502,7 +522,7 @@ html.pure.plight .pswitch b.pc-r{color:#d70015}html.pure.plight .pswitch b.pc-o{
 <details class="exp"><summary data-en="Show how this is split">Aufteilung anzeigen</summary><p class="note" id="assets" style="margin:0"></p></details>
 </div></details>
 <details class="sec" open><summary data-en="2 · Your goal">2 · Dein Ziel</summary><div class="grid">
-<label class="full" data-en="From what age do you want to withdraw money? (default for all plans)">Ab welchem Alter lässt du dir Geld auszahlen? (Standard für alle Sparpläne)<input id="drawStart" type="number" inputmode="numeric"></label>
+<label class="full" data-en="From what age do you want to withdraw money?">Ab welchem Alter lässt du dir Geld auszahlen?<input id="drawStart" type="number" inputmode="numeric"></label>
 <label class="full" data-en="Desired monthly income in retirement (after tax)">Wunsch-Einkommen pro Monat im Ruhestand (netto)<input id="lifestyle" type="number" inputmode="numeric"></label>
 <label data-en="State pension per month (after tax)">Gesetzliche Rente pro Monat (netto)<input id="pension" type="number" inputmode="numeric"></label>
 <label data-en="Pension from age">Rente ab Alter<input id="pensionAge" type="number" inputmode="numeric"></label>
@@ -581,7 +601,7 @@ html.pure.plight .pswitch b.pc-r{color:#d70015}html.pure.plight .pswitch b.pc-o{
 <li><b>Not included:</b> church tax, health and long-term care insurance on investment income, tax on the pension (enter it after tax), distributing ETFs, exchange rates, inheritance, real estate.</li>
 <li><b>As of:</b> December 2026.</li></ol></div>
 </details></section>
-<p class="ver" id="ver">Version 0.52 · 18.12.2026</p>
+<p class="ver" id="ver">Version 0.54 · 18.12.2026</p>
 </div>
 <section id="printSum" class="printonly"></section>
 <nav class="bnav" id="bnav"><button data-go="res" data-en="Results">Ergebnis</button><button data-go="side" data-en="Inputs">Eingaben</button><button data-go="expCard" data-en="Share">Teilen</button></nav>
@@ -965,7 +985,11 @@ function checkField(k,v){if(STR[k]&&!/^d[ABC]$/.test(k))return '';
   return T('Bitte einen Wert zwischen '+lo+' und '+hi+' eingeben.','Please enter a value between '+lo+' and '+hi+'.')}
  return ''}
 function setErr(k,msg){var e=$(k),f=$('err_'+k);if(e){e.classList.toggle('bad',!!msg);var l=e.closest('label');if(l)l.classList.toggle('has-err',!!msg)}if(f){f.textContent=msg;f.hidden=!msg}}
-function anchored(fn){var a=document.activeElement,ok=a&&/^(INPUT|SELECT)$/.test(a.tagName)&&a.id,t=ok?a.getBoundingClientRect().top:0;fn();if(ok){var d=a.getBoundingClientRect().top-t;if(Math.abs(d)>.5)window.scrollBy(0,d)}}
+// Keeps what the user is looking at in place while content above it re-renders (iOS Safari has no scroll anchoring).
+function viewAnchor(){var a=document.activeElement;if(a&&/^(INPUT|SELECT)$/.test(a.tagName)&&a.id){var r=a.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)return a}if(window.scrollY<4)return null;
+ var ys=[140,220,320];for(var i=0;i<ys.length;i++){var el=document.elementFromPoint(innerWidth/2,ys[i]);while(el&&el!==document.body&&!(el.id&&!/^(pswitch|bnav|tip|pop)$/.test(el.id)&&el.offsetHeight<innerHeight*2))el=el.parentElement;
+  if(el&&el!==document.body&&!el.closest('#pswitch,#bnav'))return el}return null}
+function anchored(fn){var a=viewAnchor(),t=a?a.getBoundingClientRect().top:0;fn();if(a&&a.isConnected){var d=a.getBoundingClientRect().top-t;if(Math.abs(d)>.5)window.scrollBy(0,d)}}
 // Errors are shown only after a field was left (blur) or already shows one; typing never flashes errors.
 function validateAll(force){var bad=0,shown=0;KEYS.forEach(function(k){var e=$(k);if(!e||e.tagName==='SELECT')return;var m=checkField(k,rawVal(e));if(!m){setErr(k,'');e._shown=false}else{bad++;if(force===true)e._shown=true;if(e._shown){setErr(k,m);shown++}}});
  var vb=$('valBanner');if(vb){vb.hidden=!shown;vb.textContent=T('Bitte korrigiere die rot markierten Felder. Bis dahin rechnet die Seite mit den letzten gültigen Werten.','Please fix the fields marked in red. Until then the page uses the last valid values.')}
@@ -1120,7 +1144,13 @@ else t=pn+T('Ab Alter '+d+' zahlt dein Vermögen '+fM(tg)+' pro Monat. Ab Alter 
 if(pt>0)t+=T(' Dein Nebenverdienst von '+fM(pt)+' (bis Alter '+N('partTimeUntil')+') senkt die Zahlung aus dem Vermögen zusätzlich.',' Your side income of '+fM(pt)+' (until age '+N('partTimeUntil')+') lowers the payout from savings further.');
 $('split').textContent=t}
 function assets(){var s=N('start'),c=N('cashPct'),sc=N('saveCash');$('assets').textContent='= '+fM(s*c/100)+T(' Tagesgeld und ',' cash and ')+fM(s*(100-c)/100)+T(' in ETFs (Aktienfonds). ',' in ETFs (equity funds). ')+(sc>0?T('Von deinem monatlichen Sparen gehen '+nf(sc)+' % aufs Tagesgeld, der Rest in ETFs.','Of your monthly saving, '+nf(sc)+'% goes into cash and the rest into ETFs.'):T('Dein monatliches Sparen fließt in ETFs.','Your monthly saving goes into ETFs.'))+T(' Ausgezahlt wird zuerst aus dem Tagesgeld.',' Withdrawals come from cash first.')}
-function quick(){$('quickTxt').textContent=T(N('age0')+' Jahre · '+fM(N('start'))+' Vermögen · Wunsch '+fM(N('lifestyle'))+' pro Monat ab '+Math.round(N('drawStart')),'Age '+N('age0')+' · '+fM(N('start'))+' saved · goal '+fM(N('lifestyle'))+' per month from '+Math.round(N('drawStart')))}
+function isExample(){return ['age0','start','mA','lifestyle','pension','drawStart','yA'].every(function(k){return String(st[k])===String(DEF[k])})}
+function exampleText(){return T('Beispielrechnung für '+N('age0')+' Jahre, '+fM(N('start'))+' Erspartes und '+fM(N('mA'))+' Sparrate pro Monat. Ersetze die Werte durch deine eigenen.','Example for age '+N('age0')+', '+fM(N('start'))+' saved and '+fM(N('mA'))+' saved per month. Replace the values with your own.')}
+function quick(){var ex=isExample();$('quickTxt').textContent=ex?exampleText():T(N('age0')+' Jahre · '+fM(N('start'))+' Vermögen · Wunsch '+fM(N('lifestyle'))+' pro Monat ab '+Math.round(N('drawStart')),'Age '+N('age0')+' · '+fM(N('start'))+' saved · goal '+fM(N('lifestyle'))+' per month from '+Math.round(N('drawStart')));
+ $('editBtn').textContent=ex?T('Eigene Werte eintragen','Enter your own values'):T('Ändern','Change');var hi=$('hint');if(hi)hi.textContent=exampleText();var ey=document.querySelector('#quick .eyebrow');if(ey)ey.textContent=ex?T('Beispiel','Example'):T('Deine Angaben','Your inputs')}
+function isSheet(){return matchMedia('(max-width:959px)').matches}
+function openSheet(){if(!isSheet()){$('side').scrollIntoView({behavior:'smooth',block:'start'});return}document.body.classList.add('sheet');var pc=$('probCard'),y=pc.getBoundingClientRect().top+scrollY-80;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+function closeSheet(){document.body.classList.remove('sheet');var a=document.activeElement;if(a&&a.blur&&a.closest&&a.closest('#side'))a.blur()}
 function endOnboard(){document.body.classList.remove('onboard');try{localStorage.setItem('flp.onboarded','1')}catch(e){}window.scrollTo({top:0,behavior:'smooth'})}
 var H3=-1,F3=null;
 function chart3(){var m=RES[ui.plan].mc,p=RES[ui.plan][1].p,col=css(PL[ui.plan].c),o={age:m.age,depletedAge:null},p10=mix('c3_10',m.p10),p50=mix('c3_50',m.p50),p90=mix('c3_90',m.p90);
@@ -1177,8 +1207,8 @@ function init(){
  hook('c3',function(){return F3},function(i){H3=i},function(i){var m=RES[ui.plan].mc;return T('Beste 10 %: ','Best 10%: ')+fMM(m.p90[i])+'<br>'+T('Mittel: ','Middle: ')+fMM(m.p50[i])+'<br>'+T('Schlechteste 10 %: ','Worst 10%: ')+fMM(m.p10[i])});
  var hi=$('hint');try{if(localStorage.getItem('flp.seen'))hi.hidden=true}catch(e){}
 document.addEventListener('input',function(){if(!hi.hidden){hi.hidden=true;try{localStorage.setItem('flp.seen','1')}catch(e){}}});
-$('bnav').addEventListener('click',function(e){var g=e.target.getAttribute('data-go');if(g)$(g).scrollIntoView({behavior:'smooth',block:'start'})});
-$('pswitch').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pf]');if(!b||b.disabled)return;var v=+b.getAttribute('data-pf');if(v===ui.plan)return;ui.plan=v;save();REC=null;render();try{navigator.vibrate&&navigator.vibrate(4)}catch(x){}clearTimeout(recT);recT=setTimeout(function(){REC=recs(ui.plan);anchored(function(){recsHtml();verdict()})},30)});
+$('bnav').addEventListener('click',function(e){var g=e.target.getAttribute('data-go');if(!g)return;if(g==='side'){openSheet();return}closeSheet();$(g).scrollIntoView({behavior:'smooth',block:'start'})});
+$('pswitch').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pf]');if(!b||b.disabled)return;var v=+b.getAttribute('data-pf');if(v===ui.plan)return;ui.plan=v;save();REC=null;anchored(render);try{navigator.vibrate&&navigator.vibrate(4)}catch(x){}clearTimeout(recT);recT=setTimeout(function(){REC=recs(ui.plan);anchored(function(){recsHtml();verdict()})},30)});
 $('plansel').addEventListener('change',function(e){var v=e.target.value;if(v===undefined)return;ui.plan=+v;save();REC=null;render();clearTimeout(recT);recT=setTimeout(function(){REC=recs(ui.plan);recsHtml();verdict()},30)});
 applyLang();
 loadFromHash();exportInit();
@@ -1186,9 +1216,11 @@ $('goExp').addEventListener('click',function(){var c=$('expCard');c.scrollIntoVi
 $('addPlan').addEventListener('click',function(){var n=Math.min(3,(+st.nPlans||3)+1);st.nPlans=n;planVis();var d=document.querySelector('details.plan[data-pi="'+(n-1)+'"]');if(d)d.open=true;save();schedule()});
 $('plans').addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-rm]');if(!x)return;e.preventDefault();e.stopPropagation();var r=+x.getAttribute('data-rm'),n=+st.nPlans||3;
  for(var k=r;k<n-1;k++){['y','m','e','f','d'].forEach(function(f){st[PL[k][f]]=st[PL[k+1][f]]})}st.nPlans=Math.max(1,n-1);if(ui.plan>=st.nPlans)ui.plan=0;fill();planVis();save();schedule()},true);
-var onb=false;try{onb=!localStorage.getItem('flp.onboarded')&&!localStorage.getItem('flp.v6')}catch(e){}if(onb&&matchMedia('(max-width:959px)').matches)document.body.classList.add('onboard');
+var onb=false;try{onb=!localStorage.getItem('flp.onboarded')&&!localStorage.getItem('flp.v6')}catch(e){}/* input-first onboarding retired: results with example values come first */
 $('goRes').addEventListener('click',endOnboard);
-$('editBtn').addEventListener('click',function(){$('side').scrollIntoView({behavior:'smooth',block:'start'})});
+$('editBtn').addEventListener('click',openSheet);$('sheetDone').addEventListener('click',closeSheet);
+ (function(){var h=$('shh'),y0=null;h.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});h.addEventListener('touchend',function(e){if(y0!==null&&e.changedTouches[0].clientY-y0>50)closeSheet();y0=null})})();
+ addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
 function dsegs(){var d=document.documentElement.classList.contains('plight')?'pure plight':'pure';document.querySelectorAll('#dsg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-d')===d)})}
 $('dsg').addEventListener('click',function(e){var d=e.target.getAttribute&&e.target.getAttribute('data-d');if(!d)return;var R=document.documentElement;R.classList.add('pure');R.classList.toggle('plight',d==='pure plight');try{localStorage.setItem('flp.design',d)}catch(x){}dsegs();setTimeout(drawCharts,30)});dsegs();
 $('lang').addEventListener('click',function(e){var l=e.target.getAttribute&&e.target.getAttribute('data-l');if(l&&l!==LANG)setLang(l)});
