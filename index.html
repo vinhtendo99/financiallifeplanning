@@ -432,6 +432,19 @@ html.pure .disc>p{max-width:none;margin-top:var(--sp-3)}
 html.pure .nerd ol{max-width:none;columns:2;column-gap:var(--sp-6);padding-left:20px}
 html.pure .nerd li{break-inside:avoid}
 }
+
+/* ---- Plan switcher with live probability: sticky, always visible ---- */
+.pswitch{display:none}
+html.pure .pswitch{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:18;padding:4px;border-radius:18px;
+ background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px var(--line),0 6px 24px rgba(0,0,0,.08);margin-bottom:calc(var(--sp-3) - var(--sec))}
+html.pure .pswitch button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;border-radius:14px;background:transparent;color:var(--text2);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 8px;white-space:nowrap}
+html.pure .pswitch button b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+html.pure .pswitch button .bd{width:7px;height:7px;border-radius:50%;flex:none}
+html.pure .pswitch button.on{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 2px var(--accent)}
+html.pure .pswitch button[disabled]{cursor:default}
+html.pure .pswitch .bd.g{background:var(--pos)}html.pure .pswitch .bd.y{background:#e8a200}html.pure .pswitch .bd.o{background:#ff8a00}html.pure .pswitch .bd.r{background:var(--warn)}
+html.pure #capFocus,html.pure #plansel,html.pure #probEye{display:none!important}
+@media (min-width:960px){html.pure .pswitch{grid-column:2;grid-row:1;top:16px;margin-bottom:-8px}html.pure #res{grid-column:2;grid-row:2}html.pure .side{grid-column:1;grid-row:1/span 2}}
 </style>
 
 </head>
@@ -443,6 +456,7 @@ html.pure .nerd li{break-inside:avoid}
 <div id="hint" class="hint" data-en="You are seeing example values. Replace them with your own numbers in &quot;Your start&quot;, &quot;Your goal&quot; and &quot;Savings plans&quot;. A short note under each field explains what is meant.">Du siehst Beispielwerte. Ersetze sie in den Feldern "Dein Start", "Dein Ziel" und "Sparpläne" durch deine eigenen Zahlen. Unter jedem Feld steht kurz, was gemeint ist.</div>
 <div id="err"></div>
 <div class="app">
+<div class="pswitch" id="pswitch" role="radiogroup" aria-label="Plan"></div>
 <main class="results" id="res">
 <section class="card quick" id="quick"><div><div class="eyebrow" data-en="Your inputs">Deine Angaben</div><div id="quickTxt" class="qt"></div></div><button type="button" class="chip" id="editBtn" data-en="Change">Ändern</button></section>
 <section class="card col" id="mainCard">
@@ -539,7 +553,7 @@ html.pure .nerd li{break-inside:avoid}
 <li><b>Vorabpauschale (§ 18 InvStG):</b> Wert am 1. Januar × Basiszins × 0,7, höchstens so viel wie der tatsächliche Wertzuwachs im Jahr. Für im Jahr gekaufte Anteile 1/12 weniger pro vollem Monat vor dem Kauf. 30 % Teilfreistellung, danach 26,375 %. Beim Verkauf wird sie angerechnet. Basiszins 2025: 2,53 %, 2026: 3,20 % (Quelle: Wikipedia "Vorabpauschale", nach Bundesfinanzministerium). Geprüft am Beispiel 20.000 EUR, 3,20 %, +10 % Kursgewinn: Die Seite rechnet 82,71 EUR Steuer, genau wie im Quellenbeispiel. Der Deckel bei kleinem Kursgewinn wurde ebenfalls geprüft.</li>
 <li><b>Tagesgeld:</b> Zinsen werden jedes Jahr voll versteuert (vereinfacht ohne Sparerpauschbetrag), Tagesgeld bleibt bei Crashs stabil.</li>
 <li><b>Fondskosten:</b> Die laufenden Kosten (TER) werden jedes Jahr von der Rendite abgezogen.</li>
-<li><b>Wahrscheinlichkeit, Methode "Historisch":</b> Jahresrenditen des MSCI World 1970 bis 2025 (56 Jahre, Bruttorendite mit Dividenden, in US-Dollar, Quelle: Wikipedia "MSCI World" nach MSCI). Im Original: 10,1 % pro Jahr im Schnitt, 17,3 % Schwankung, 14 Verlustjahre, 6 Jahre mit −15 % oder schlechter, das schlechteste 2008 mit −40,3 %. Für jede der 1.000 Simulationen werden 5-Jahres-Blöcke zufällig aneinandergereiht, so bleiben Crash-Häufigkeit und typische Erholungen erhalten. Danach werden die Renditen auf deine Annahme umgerechnet (Mittelwert und Schwankung), die Form bleibt gleich. Beispiel: Das Jahr 2008 wird bei 7 % Rendite und 15 % Schwankung zu ca. −35 %. Der Zufall ist fest eingestellt (gleiche Eingaben, gleiche Zahl). Alle Pläne laufen durch dieselben Verläufe. Stichprobenfehler ca. ±1,5 Prozentpunkte. Nicht enthalten: Wechselkurs Dollar/Euro, schwankende Inflation.</li>
+<li><b>Wahrscheinlichkeit, Methode "Historisch":</b> Jahresrenditen des MSCI World 1970 bis 2025 (56 Jahre, Bruttorendite mit Dividenden, in US-Dollar, Quelle: Wikipedia "MSCI World" nach MSCI). Im Original: 10,1 % pro Jahr im Schnitt, 17,3 % Schwankung, 14 Verlustjahre, 6 Jahre mit −15 % oder schlechter, das schlechteste 2008 mit −40,3 %. Für jede der 1.000 Simulationen werden 5-Jahres-Blöcke zufällig aneinandergereiht, so bleiben Crash-Häufigkeit und typische Erholungen erhalten. Danach werden die Renditen auf deine Annahme umgerechnet (Mittelwert und Schwankung), die Form bleibt gleich. "7 % Rendite" ist dabei das typische Wachstum pro Jahr (geometrisch, wie im festen Normal-Verlauf), der einfache Durchschnitt der Jahresrenditen liegt dadurch ca. 1 Prozentpunkt höher. Beispiel: Das Jahr 2008 wird bei 7 % Rendite und 15 % Schwankung zu ca. −35 %. Der Zufall ist fest eingestellt (gleiche Eingaben, gleiche Zahl). Alle Pläne laufen durch dieselben Verläufe. Stichprobenfehler ca. ±1,5 Prozentpunkte. Nicht enthalten: Wechselkurs Dollar/Euro, schwankende Inflation.</li>
 <li><b>Methode "Zufall":</b> Jahresrenditen aus einer Log-Normalverteilung mit deiner Rendite und Schwankung. Schwere Crashs sind darin sehr selten (ein Jahr mit −35 % oder schlechter ca. einmal in 5.700 Jahren), deshalb ist "Historisch" voreingestellt.</li>
 <li><b>Krisen-Test:</b> Renditen aus "Schlecht" plus ein Crash direkt im ersten Auszahlungsjahr (Standard: ETFs −35 %). Das höchste Einkommen, das dann noch bis zum Planungsende reicht, wird per Intervallsuche gefunden.</li>
 <li><b>Prüfungen:</b> Die Kernrechnung wurde gegen ein unabhängig geschriebenes Python-Modell geprüft (identische Ergebnisse auf den Euro). Weitere Tests: Vorabpauschale am Quellenbeispiel, Sonderzahlungen, Tagesgeld-zuerst-Logik, Eingabeprüfung mit Fehlwerten. Alles wurde im Browser gerendert, auf einem echten Handy nicht systematisch getestet.</li>
@@ -552,14 +566,14 @@ html.pure .nerd li{break-inside:avoid}
 <li><b>Vorabpauschale (advance lump-sum tax, § 18 InvStG):</b> value on January 1 × base rate × 0.7, at most the actual gain of the year. Units bought during the year count 1/12 less for each full month before purchase. 30% partial exemption, then 26.375%. It is credited when you sell. Base rate 2025: 2.53%, 2026: 3.20% (source: Wikipedia "Vorabpauschale", citing the German Federal Ministry of Finance). Checked against the example 20,000 EUR, 3.20%, +10% gain: the page computes 82.71 EUR tax, exactly as in the source example. The cap for small gains was checked too.</li>
 <li><b>Cash savings:</b> interest is fully taxed every year (simplified, without allowance); cash stays stable in a crash.</li>
 <li><b>Fund costs:</b> ongoing costs (TER) are deducted from the return every year.</li>
-<li><b>Probability, method "Historical":</b> yearly returns of the MSCI World 1970 to 2025 (56 years, gross return including dividends, in US dollars; source: Wikipedia "MSCI World", citing MSCI). In the original data: 10.1% per year on average, 17.3% swings, 14 losing years, 6 years of −15% or worse, the worst being 2008 at −40.3%. For each of the 1,000 simulations, 5-year blocks are chained at random, which keeps crash frequency and typical recoveries. Returns are then rescaled to your assumption (average and swings) while keeping their shape. Example: 2008 becomes about −35% at a 7% return and 15% swings. The random seed is fixed (same inputs, same number). All plans run through the same paths. Sampling error about ±1.5 percentage points. Not included: dollar/euro exchange rate, varying inflation.</li>
+<li><b>Probability, method "Historical":</b> yearly returns of the MSCI World 1970 to 2025 (56 years, gross return including dividends, in US dollars; source: Wikipedia "MSCI World", citing MSCI). In the original data: 10.1% per year on average, 17.3% swings, 14 losing years, 6 years of −15% or worse, the worst being 2008 at −40.3%. For each of the 1,000 simulations, 5-year blocks are chained at random, which keeps crash frequency and typical recoveries. Returns are then rescaled to your assumption (average and swings) while keeping their shape. "7% return" means typical (geometric) growth per year, as in the fixed normal path; the simple average of the yearly returns is therefore about 1 percentage point higher. Example: 2008 becomes about −35% at a 7% return and 15% swings. The random seed is fixed (same inputs, same number). All plans run through the same paths. Sampling error about ±1.5 percentage points. Not included: dollar/euro exchange rate, varying inflation.</li>
 <li><b>Method "Random":</b> yearly returns from a log-normal distribution with your return and swings. Severe crashes are very rare there (a year of −35% or worse about once in 5,700 years), which is why "Historical" is the default.</li>
 <li><b>Crisis test:</b> returns from "Weak" plus a crash right in the first withdrawal year (default: ETFs −35%). The highest income that still lasts until the planning end is found by interval search.</li>
 <li><b>Checks:</b> the core calculation was checked against an independently written Python model (identical results to the euro). Further tests: Vorabpauschale against the source example, one-off payments, cash-first logic, input validation with invalid values. Everything was rendered in a browser; it has not been systematically tested on a real phone.</li>
 <li><b>Not included:</b> church tax, health and long-term care insurance on investment income, tax on the pension (enter it after tax), distributing ETFs, exchange rates, inheritance, real estate.</li>
 <li><b>As of:</b> December 2026.</li></ol></div>
 </details></section>
-<p class="ver" id="ver">Version 0.49 · 18.12.2026</p>
+<p class="ver" id="ver">Version 0.50 · 18.12.2026</p>
 </div>
 <section id="printSum" class="printonly"></section>
 <nav class="bnav" id="bnav"><button data-go="res" data-en="Results">Ergebnis</button><button data-go="side" data-en="Inputs">Eingaben</button><button data-go="expCard" data-en="Share">Teilen</button></nav>
@@ -982,7 +996,7 @@ function doCsv(){var de=LANG!=='en',sep=de?';':',',L=[];function row(a){L.push(a
  var m=RES[ui.plan].mc;row([T('Jahresverlauf: Vermögen in heutiger Kaufkraft (EUR), Verlauf "Normal"','Yearly path: savings in today\'s purchasing power (EUR), "Normal" path')]);
  row([T('Alter','Age')].concat(RES.map(function(r,i){return PL[i].n})).concat([PL[ui.plan].n+T(': schlechteste 10 %',': worst 10%'),PL[ui.plan].n+T(': Mitte',': middle'),PL[ui.plan].n+T(': beste 10 %',': best 10%')]));
  RES[0][1].o.age.forEach(function(a,k){row([a].concat(RES.map(function(r){return num(r[1].o.real[k])})).concat([num(m.p10[k]),num(m.p50[k]),num(m.p90[k])]))});
- var blob=new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='financial-life-planner.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1000);
+ var blob=new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='financial-life-planner.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1000);
  expMsg(T('Datei "financial-life-planner.csv" gespeichert. Sie öffnet sich in Excel, Numbers oder Google Tabellen.','File "financial-life-planner.csv" saved. It opens in Excel, Numbers or Google Sheets.'))}
 function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
@@ -1123,7 +1137,8 @@ function animNum(el,to,suf){var from=el._v==null?to:el._v;el._v=to;if(from===to|
 function gauge(pc){var bands=[[50,'var(--warn)'],[25,'#ff9f0a'],[15,'#ffd60a'],[10,'var(--pos)']],lo=0,h='';bands.forEach(function(b){var on=pc>=lo&&(pc<lo+b[0]||lo+b[0]>=100&&pc<=100);h+='<span class="'+(on?'on':'')+'" style="flex:'+b[0]+';background:'+b[1]+'"></span>';lo+=b[0]});$('gauge').innerHTML=h+'<b style="left:'+Math.max(1,Math.min(99,pc))+'%"></b>'}
 function drawCharts(){chart1();chart3();readouts()}
 function planVis(){var n=Math.max(1,Math.min(3,+st.nPlans||3));document.querySelectorAll('details.plan').forEach(function(d){d.style.display=(+d.getAttribute('data-pi'))<n?'':'none'});var ap=$('addPlan');if(ap)ap.style.display=n<3?'':'none'}
-function render(){planVis();quick();assets();planSel();split();stressNote();assume();verdict();kpis();recsHtml();table();legends();probRender();startMorph();chart1();chart3();readouts();segs();sums()}
+function pswitchRender(){var el=$('pswitch');if(!el||!RES.length)return;var n=RES.length;el.innerHTML=RES.map(function(rs,i){var pc=Math.round(rs.mc.rate*100),b2=band(rs.mc.rate);return '<button type="button" role="radio" aria-checked="'+(i===ui.plan)+'" data-pf="'+i+'" class="'+(i===ui.plan?'on':'')+'"'+(n===1?' disabled':'')+'><i class="pm" style="background:var('+PL[i].c+')"></i>'+PL[i].n+' <b>'+pc+T(' %','%')+'</b><span class="bd '+b2[0]+'" aria-hidden="true"></span></button>'}).join('')}
+function render(){planVis();quick();assets();planSel();split();stressNote();assume();verdict();kpis();recsHtml();table();legends();probRender();startMorph();chart1();chart3();readouts();segs();sums();pswitchRender()}
 function tip(html,x,y){var t=$('tip');if(!html){t.style.display='none';return}t.innerHTML=html;t.style.display='block';var w=t.offsetWidth;t.style.left=Math.max(6,Math.min(innerWidth-w-6,x-w/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 function hook(id,getF,setH,rowsFn){
  var cv=$(id);
@@ -1153,6 +1168,7 @@ function init(){
  var hi=$('hint');try{if(localStorage.getItem('flp.seen'))hi.hidden=true}catch(e){}
 document.addEventListener('input',function(){if(!hi.hidden){hi.hidden=true;try{localStorage.setItem('flp.seen','1')}catch(e){}}});
 $('bnav').addEventListener('click',function(e){var g=e.target.getAttribute('data-go');if(g)$(g).scrollIntoView({behavior:'smooth',block:'start'})});
+$('pswitch').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pf]');if(!b||b.disabled)return;var v=+b.getAttribute('data-pf');if(v===ui.plan)return;ui.plan=v;save();REC=null;render();try{navigator.vibrate&&navigator.vibrate(4)}catch(x){}clearTimeout(recT);recT=setTimeout(function(){REC=recs(ui.plan);anchored(function(){recsHtml();verdict()})},30)});
 $('plansel').addEventListener('change',function(e){var v=e.target.value;if(v===undefined)return;ui.plan=+v;save();REC=null;render();clearTimeout(recT);recT=setTimeout(function(){REC=recs(ui.plan);recsHtml();verdict()},30)});
 applyLang();
 loadFromHash();exportInit();
@@ -1163,8 +1179,8 @@ $('plans').addEventListener('click',function(e){var x=e.target.closest&&e.target
 var onb=false;try{onb=!localStorage.getItem('flp.onboarded')&&!localStorage.getItem('flp.v6')}catch(e){}if(onb&&matchMedia('(max-width:959px)').matches)document.body.classList.add('onboard');
 $('goRes').addEventListener('click',endOnboard);
 $('editBtn').addEventListener('click',function(){$('side').scrollIntoView({behavior:'smooth',block:'start'})});
-function dsegs(){var d=document.documentElement.className.trim();document.querySelectorAll('#dsg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-d')===d)})}
-$('dsg').addEventListener('click',function(e){var d=e.target.getAttribute&&e.target.getAttribute('data-d');if(!d)return;document.documentElement.className=d;try{localStorage.setItem('flp.design',d)}catch(x){}dsegs();setTimeout(drawCharts,30)});dsegs();
+function dsegs(){var d=document.documentElement.classList.contains('plight')?'pure plight':'pure';document.querySelectorAll('#dsg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-d')===d)})}
+$('dsg').addEventListener('click',function(e){var d=e.target.getAttribute&&e.target.getAttribute('data-d');if(!d)return;var R=document.documentElement;R.classList.add('pure');R.classList.toggle('plight',d==='pure plight');try{localStorage.setItem('flp.design',d)}catch(x){}dsegs();setTimeout(drawCharts,30)});dsegs();
 $('lang').addEventListener('click',function(e){var l=e.target.getAttribute&&e.target.getAttribute('data-l');if(l&&l!==LANG)setLang(l)});
 fill();segs();go();
  var rs;addEventListener('resize',function(){clearTimeout(rs);rs=setTimeout(function(){try{drawCharts()}catch(e){}},80)});
