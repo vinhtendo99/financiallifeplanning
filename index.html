@@ -495,6 +495,37 @@ html.pure #wifCard>h2{margin:0 0 var(--sp-2)}html.pure #wifCard>.note{margin:0 0
 @media (max-width:600px){.wrow .wa[hidden]{display:none}}
 html.pure select{font-size:17px;text-overflow:ellipsis}
 html.pure .plan select{font-size:17px}
+
+/* ---- Plan switcher: each plan says what it is (its saving rate) ---- */
+html.pure .pswitch button{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:52px;padding:6px 10px;text-align:left}
+html.pure .pswitch .pr1{display:flex;align-items:center;gap:6px;width:100%;font-size:13px;color:var(--text2);font-weight:600}
+html.pure .pswitch .pr1 b{margin-left:auto;font-size:15px}
+html.pure .pswitch .pr2{font-size:13px;color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.pure .pswitch .pm{margin:0;width:10px}
+@media (max-width:600px){html.pure .pswitch button{padding:6px 8px}html.pure .pswitch .pr1,html.pure .pswitch .pr2{font-size:12px}html.pure .pswitch .pr1 b{font-size:14px}}
+html.pure .pswitch .pm{flex:none}html.pure .pswitch .pr1{white-space:nowrap}
+
+/* ---- Share as popover (desktop) / bottom sheet (mobile) ---- */
+#expBack{display:none}
+html.pure #expCard{position:fixed;z-index:46;background:var(--bg);visibility:hidden;opacity:0;transition:opacity .2s,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s;box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 0 0 1px var(--line);margin:0}
+html.pure body.share #expCard{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
+html.pure body.share #expBack{display:block;position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.28)}
+html.pure .exh{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin:0 0 var(--sp-2)}
+html.pure .exh h2{margin:0!important;font-size:20px}
+.xbtn{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:var(--surface);color:var(--text);font:600 22px/44px -apple-system,sans-serif;cursor:pointer;padding:0}
+html.pure #expCard .expb{grid-template-columns:1fr}
+html.pure #expCard .expb .chip{min-height:50px}
+@media (min-width:960px){html.pure #expCard{top:80px;right:32px;width:440px;border-radius:22px;padding:22px;transform:translateY(-8px) scale(.98)}}
+@media (max-width:959px){html.pure #expCard{left:0;right:0;bottom:0;border-radius:24px 24px 0 0;padding:18px var(--sp-3) calc(env(safe-area-inset-bottom) + 24px);transform:translateY(105%)}
+ html.pure body.share .bnav{display:none}}
+
+/* ---- Section chips inside the input sheet ---- */
+.snav{display:none}
+@media (max-width:959px){html.pure .shh{flex-wrap:wrap;row-gap:10px}
+ html.pure .snav{display:flex;gap:6px;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}html.pure .snav::-webkit-scrollbar{display:none}
+ html.pure .snav button{flex:none;border:0;border-radius:999px;background:var(--surface);color:var(--text2);font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 16px;cursor:pointer;white-space:nowrap}
+ html.pure .snav button.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}}
+@media (max-width:959px) and (prefers-reduced-motion:no-preference){html.pure .side{scroll-behavior:smooth}}
 </style>
 
 </head>
@@ -527,14 +558,13 @@ html.pure .plan select{font-size:17px}
 <div class="kpis" id="kpis"></div>
 <section class="card" id="wifCard"><h2 data-en="What if …">Was wäre, wenn …</h2><p class="note" data-en="For the plan in focus. Tap &quot;Apply&quot; to take over a change.">Für den Plan im Fokus. Mit "Übernehmen" setzt du die Änderung in deine Werte.</p><div id="wif"></div></section>
 <section class="card" id="recCard"><h2 style="margin-bottom:6px" data-en="Recommendations">Empfehlungen</h2><div id="recs"></div></section>
-<section class="card" id="expCard"><h2 data-en="Save or share your plan">Plan speichern oder teilen</h2><p class="note" data-en="The link contains your inputs. Bookmark it or send it to someone. For a check by an AI assistant (ChatGPT, Claude, Gemini), copy the summary.">Der Link enthält deine Eingaben. Leg ihn als Lesezeichen ab oder schick ihn weiter. Für eine Prüfung durch eine KI (ChatGPT, Claude, Gemini) kopierst du die Zusammenfassung.</p>
-<div class="expb"><button type="button" class="chip topx" id="btnLink" data-en="Share a link with my values">Link mit meinen Werten teilen</button><button type="button" class="chip" id="btnAi" data-en="Copy summary for an AI check">Zusammenfassung für KI-Check kopieren</button></div><p class="note" id="expMsg"></p><p class="note priv" data-en="Privacy: nothing is stored on a server or tracked. The link carries your numbers (not encrypted), never expires and cannot be revoked.">Datenschutz: Nichts wird auf einem Server gespeichert oder getrackt. Der Link trägt deine Zahlen (nicht verschlüsselt), läuft nie ab und lässt sich nicht zurückrufen.</p></section>
+
 <section class="card" id="detCard"><details class="sec more"><summary data-en="Details: market paths, numbers and assumptions">Details: Börsenverläufe, Zahlen und Annahmen</summary>
 <p class="note" id="assume"></p>
 <h2 style="margin:14px 0 6px" data-en="Numbers compared">Zahlen im Vergleich</h2><div style="overflow-x:auto"><table id="cmp"></table></div><p class="note" id="cmpNote"></p>
 </details></section>
 </main>
-<aside class="side card" id="side"><div class="shh" id="shh"><span class="grab"></span><b data-en="Your values">Deine Werte</b><button type="button" class="chip" id="sheetDone" data-en="Done">Fertig</button></div>
+<aside class="side card" id="side"><div class="shh" id="shh"><span class="grab"></span><b data-en="Your values">Deine Werte</b><button type="button" class="chip" id="sheetDone" data-en="Done">Fertig</button><div class="snav" id="snav"></div></div>
 <div class="step stepOnly" id="stepHead" data-en="Step 1 of 2: Enter your numbers. The &quot;i&quot; explains each field. You can fine-tune everything later.">Schritt 1 von 2: Gib deine Zahlen ein. Das "i" erklärt jedes Feld. Feinheiten kannst du später anpassen.</div>
 <div class="seg" id="segMode"></div>
 <div id="valBanner" class="valb" hidden></div>
@@ -631,9 +661,11 @@ html.pure .plan select{font-size:17px}
 <li><b>Not included:</b> church tax, health and long-term care insurance on investment income, exact tax on the pension (flat deduction), distributing ETFs, exchange rates, inheritance, real estate.</li>
 <li><b>As of:</b> December 2026.</li></ol></div>
 </details></section>
-<p class="ver" id="ver">Version 0.63 · 18.12.2026</p>
+<p class="ver" id="ver">Version 0.67 · 18.12.2026</p>
 </div>
 <section id="printSum" class="printonly"></section>
+<div id="expBack"></div><section class="card" id="expCard"><div class="exh"><h2 data-en="Save or share your plan">Plan speichern oder teilen</h2><button type="button" class="xbtn" id="expClose" aria-label="Schließen">×</button></div><p class="note" data-en="The link contains your inputs. Bookmark it or send it to someone. For a check by an AI assistant (ChatGPT, Claude, Gemini), copy the summary.">Der Link enthält deine Eingaben. Leg ihn als Lesezeichen ab oder schick ihn weiter. Für eine Prüfung durch eine KI (ChatGPT, Claude, Gemini) kopierst du die Zusammenfassung.</p>
+<div class="expb"><button type="button" class="chip topx" id="btnLink" data-en="Share a link with my values">Link mit meinen Werten teilen</button><button type="button" class="chip" id="btnAi" data-en="Copy summary for an AI check">Zusammenfassung für KI-Check kopieren</button></div><p class="note" id="expMsg"></p><p class="note priv" data-en="Privacy: nothing is stored on a server or tracked. The link carries your numbers (not encrypted), never expires and cannot be revoked.">Datenschutz: Nichts wird auf einem Server gespeichert oder getrackt. Der Link trägt deine Zahlen (nicht verschlüsselt), läuft nie ab und lässt sich nicht zurückrufen.</p></section>
 <nav class="bnav" id="bnav"><button data-go="res" data-en="Results">Ergebnis</button><button data-go="side" data-en="Inputs">Eingaben</button><button data-go="expCard" data-en="Share">Teilen</button></nav>
 <div id="tip"></div>
 <script>
@@ -1214,8 +1246,13 @@ function isExample(){return ['age0','start','cash','mA','lifestyle','pension','d
 function exampleText(){return T('Beispielrechnung für '+N('age0')+' Jahre, '+fM(N('start')+N('cash'))+' Erspartes und '+fM(N('mA'))+' Sparrate pro Monat. Ersetze die Werte durch deine eigenen.','Example for age '+N('age0')+', '+fM(N('start')+N('cash'))+' saved and '+fM(N('mA'))+' saved per month. Replace the values with your own.')}
 function quick(){var ex=isExample();$('quickTxt').textContent=ex?exampleText():T(N('age0')+' Jahre · '+fM(N('start')+N('cash'))+' Vermögen · Wunsch-Einkommen '+fM(N('lifestyle'))+' pro Monat ab '+Math.round(N('drawStart')),'Age '+N('age0')+' · '+fM(N('start')+N('cash'))+' saved · goal '+fM(N('lifestyle'))+' per month from '+Math.round(N('drawStart')));
  $('editBtn').textContent=ex?T('Eigene Werte eintragen','Enter your own values'):T('Ändern','Change');var hi=$('hint');if(hi)hi.textContent=exampleText();var ey=document.querySelector('#quick .eyebrow');if(ey)ey.textContent=ex?T('Beispiel','Example'):T('Deine Angaben','Your inputs')}
+function snavSecs(){return [].slice.call(document.querySelectorAll('#side > details.sec')).filter(function(d){return getComputedStyle(d).display!=='none'})}
+function snavRender(){var el=$('snav');if(!el)return;var L=[T('Start','Start'),T('Ziel','Goal'),T('Sparpläne','Savings plans'),T('Experte','Expert')],S=snavSecs();el.innerHTML=S.map(function(d,i){return '<button type="button" data-sn="'+i+'">'+(L[i]||'')+'</button>'}).join('');snavSpy()}
+function snavSpy(){var sd=$('side'),S=snavSecs(),hh=$('shh').offsetHeight,cur=0,top=sd.getBoundingClientRect().top;S.forEach(function(d,i){if(d.getBoundingClientRect().top-top-hh<=24)cur=i});if(sd.scrollTop+sd.clientHeight>=sd.scrollHeight-4)cur=S.length-1;document.querySelectorAll('#snav button').forEach(function(b,i){b.classList.toggle('on',i===cur)})}
+function openShare(){closeSheet();document.body.classList.add('share');var b=$('btnLink');if(b&&b.focus)try{b.focus({preventScroll:true})}catch(x){}}
+function closeShare(){document.body.classList.remove('share')}
 function isSheet(){return matchMedia('(max-width:959px)').matches}
-function openSheet(){if(!isSheet()){$('side').scrollIntoView({behavior:'smooth',block:'start'});return}document.body.classList.add('sheet');var pc=$('probCard'),y=pc.getBoundingClientRect().top+scrollY-80;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+function openSheet(){if(!isSheet()){$('side').scrollIntoView({behavior:'smooth',block:'start'});return}document.body.classList.add('sheet');snavRender();var pc=$('probCard'),y=pc.getBoundingClientRect().top+scrollY-80;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
 function closeSheet(){document.body.classList.remove('sheet');var a=document.activeElement;if(a&&a.blur&&a.closest&&a.closest('#side'))a.blur()}
 function endOnboard(){document.body.classList.remove('onboard');try{localStorage.setItem('flp.onboarded','1')}catch(e){}window.scrollTo({top:0,behavior:'smooth'})}
 var H3=-1,F3=null;
@@ -1259,7 +1296,15 @@ function wifRun(){var job=++WIFJOB,L=wifList(ui.plan),p=RES[ui.plan][1].p,b=null
  (function step(){if(job!==WIFJOB)return;try{if(b===null)b=mcRate(p,WIFN);else{var w=L[i++];w.d=((w.crash?mcRateCrash(w.q,WIFN):mcRate(w.q,WIFN))-b)*100;anchored(wifRender)}}catch(x){return}if(i<L.length)setTimeout(step,0)})()}
 function drawCharts(){chart1();chart3();readouts()}
 function planVis(){var n=Math.max(1,Math.min(3,+st.nPlans||3));document.querySelectorAll('details.plan').forEach(function(d){d.style.display=(+d.getAttribute('data-pi'))<n?'':'none'});var ap=$('addPlan');if(ap)ap.style.display=n<3?'':'none'}
-function pswitchRender(){var el=$('pswitch');if(!el||!RES.length)return;var n=RES.length;el.innerHTML=RES.map(function(rs,i){var pc=Math.round(rs.mc.rate*100),b2=band(rs.mc.rate);return '<button type="button" role="radio" aria-checked="'+(i===ui.plan)+'" data-pf="'+i+'" class="'+(i===ui.plan?'on':'')+'"'+(n===1?' disabled':'')+'><i class="pm" style="background:var('+PL[i].c+')"></i>'+PL[i].n+' <b class="pc-'+b2[0]+'">'+pc+T(' %','%')+'</b></button>'}).join('')}
+// Label each plan by its saving rate; if another plan saves the same, add what tells them apart
+function planShort(i){var ps=RES.map(function(r){return r[1].p}),p=ps[i],eur=nf(Math.round(p.monthly))+' €',
+ same=ps.filter(function(q,k){return k!==i&&q.monthly===p.monthly});
+ if(!same.length)return eur+T('/Monat','/month');
+ var A=[[function(q){return q.drawStart},function(){return T('ab ','from ')+p.drawStart}],[function(q){return q.contribEndAge},function(){return nf(p.contribEndAge-p.age0)+T(' J.',' yrs')}],
+  [function(q){return q.extra},function(){return p.extra>0?'+'+nf(p.extra)+' €':T('ohne Extra','no extra')}],[function(q){return q.monthlyCash||0},function(){return '+'+nf(p.monthlyCash||0)+T(' € TG',' € cash')}]];
+ for(var a=0;a<A.length;a++){var f=A[a][0];if(same.some(function(q){return f(q)!==f(p)}))return eur+' · '+A[a][1]()}
+ return eur+T('/Monat','/month')}
+function pswitchRender(){var el=$('pswitch');if(!el||!RES.length)return;var n=RES.length;el.innerHTML=RES.map(function(rs,i){var pc=Math.round(rs.mc.rate*100),b2=band(rs.mc.rate);return '<button type="button" role="radio" aria-checked="'+(i===ui.plan)+'" data-pf="'+i+'" class="'+(i===ui.plan?'on':'')+'"'+(n===1?' disabled':'')+' aria-label="'+PL[i].n+', '+planShort(i)+', '+pc+' %"><span class="pr1"><i class="pm" style="background:var('+PL[i].c+')"></i>'+PL[i].n+'<b class="pc-'+b2[0]+'">'+pc+T(' %','%')+'</b></span><span class="pr2">'+planShort(i)+'</span></button>'}).join('')}
 function render(){planVis();quick();assets();planSel();split();stressNote();assume();verdict();kpis();recsHtml();table();legends();probRender();startMorph();chart1();chart3();readouts();segs();sums();pswitchRender();needRender();wifRender()}
 function tip(html,x,y){var t=$('tip');if(!html){t.style.display='none';return}t.innerHTML=html;t.style.display='block';var w=t.offsetWidth;t.style.left=Math.max(6,Math.min(innerWidth-w-6,x-w/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 function hook(id,getF,setH,rowsFn){
@@ -1284,25 +1329,25 @@ function init(){
  var rb=document.createElement('button');rb.className='chip';rb.id='resetBtn';rb.textContent=T('Alles zurücksetzen','Reset everything');rb.onclick=function(){Object.assign(st,DEF);fill();validateAll();schedule()};$('advBox').appendChild(rb);
  document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-s]');var s=el&&el.getAttribute('data-s');if(!s)return;var t=s[0],v=+s.slice(1);
   if(t==='m')ui.adv=!!v;else if(t==='p')ui.plan=v;else if(t==='c')ui.cs=v;else if(t==='r')ui.real=!!v;
-  save();if(t==='m')segs();else{render()}});
+  save();if(t==='m'){segs();snavRender()}else{render()}});
  KEYS.forEach(function(k){var e=$(k);if(!e)return;e.addEventListener('input',function(){if(FMT[k])fmtLive(e);var v=rawVal(e),m=checkField(k,v);if(!m)st[k]=STR[k]?v:+v;anchored(function(){validateAll()});schedule()});e.addEventListener('blur',function(){e._shown=true;anchored(function(){validateAll()})})});applyBounds();
  hook('c1',function(){return F1},function(i){H1=i},function(i){var key=ui.real?'real':'nom';return RES.map(function(rs,k){return '<span style="color:var('+PL[k].c+')">&#9632;</span> '+PL[k].n+': '+fMM(rs[ui.cs].o[key][i])}).join('<br>')});
  hook('c3',function(){return F3},function(i){H3=i},function(i){var m=RES[ui.plan].mc;return T('Beste 10 %: ','Best 10%: ')+fMM(m.p90[i])+'<br>'+T('Mittel: ','Middle: ')+fMM(m.p50[i])+'<br>'+T('Schlechteste 10 %: ','Worst 10%: ')+fMM(m.p10[i])});
  var hi=$('hint');try{if(localStorage.getItem('flp.seen'))hi.hidden=true}catch(e){}
 document.addEventListener('input',function(){if(!hi.hidden){hi.hidden=true;try{localStorage.setItem('flp.seen','1')}catch(e){}}});
-$('bnav').addEventListener('click',function(e){var g=e.target.getAttribute('data-go');if(!g)return;if(g==='side'){openSheet();return}closeSheet();$(g).scrollIntoView({behavior:'smooth',block:'start'})});
+$('bnav').addEventListener('click',function(e){var g=e.target.getAttribute('data-go');if(!g)return;if(g==='side'){closeShare();openSheet();return}if(g==='expCard'){openShare();return}closeSheet();$(g).scrollIntoView({behavior:'smooth',block:'start'})});
 $('pswitch').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pf]');if(!b||b.disabled)return;var v=+b.getAttribute('data-pf');if(v===ui.plan)return;ui.plan=v;save();REC=null;NEED=undefined;NOPEN=undefined;WIF=null;WIFJOB++;anchored(render);try{navigator.vibrate&&navigator.vibrate(4)}catch(x){}clearTimeout(recT);recT=setTimeout(function(){REC=recs(ui.plan);NEED=needInfo(ui.plan);NOPEN=noPension(ui.plan);anchored(function(){recsHtml();verdict();needRender()});wifRun()},30)});
 $('wif').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wi]');if(!b||!WIF)return;var w=WIF[+b.getAttribute('data-wi')];if(!w||!w.apply)return;w.apply();fill();validateAll();schedule()});
 $('plansel').addEventListener('change',function(e){var v=e.target.value;if(v===undefined)return;ui.plan=+v;save();REC=null;render();clearTimeout(recT);recT=setTimeout(function(){REC=recs(ui.plan);recsHtml();verdict()},30)});
 applyLang();
 loadFromHash();exportInit();
-$('goExp').addEventListener('click',function(){var c=$('expCard');c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(function(){c.classList.remove('flash')},1400)});
+$('goExp').addEventListener('click',openShare);$('expClose').addEventListener('click',closeShare);$('expBack').addEventListener('click',closeShare);addEventListener('keydown',function(e){if(e.key==='Escape')closeShare()});
 $('addPlan').addEventListener('click',function(){var n=Math.min(3,(+st.nPlans||3)+1);st.nPlans=n;planVis();var d=document.querySelector('details.plan[data-pi="'+(n-1)+'"]');if(d)d.open=true;save();schedule()});
 $('plans').addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-rm]');if(!x)return;e.preventDefault();e.stopPropagation();var r=+x.getAttribute('data-rm'),n=+st.nPlans||3;
  for(var k=r;k<n-1;k++){['y','m','k','e','f','d'].forEach(function(f){st[PL[k][f]]=st[PL[k+1][f]]})}st.nPlans=Math.max(1,n-1);if(ui.plan>=st.nPlans)ui.plan=0;fill();planVis();save();schedule()},true);
 var onb=false;try{onb=!localStorage.getItem('flp.onboarded')&&!localStorage.getItem('flp.v6')}catch(e){}/* input-first onboarding retired: results with example values come first */
 $('goRes').addEventListener('click',endOnboard);
-$('editBtn').addEventListener('click',openSheet);$('sheetDone').addEventListener('click',closeSheet);
+$('editBtn').addEventListener('click',openSheet);$('snav').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sn]');if(!b)return;var d=snavSecs()[+b.getAttribute('data-sn')],sd=$('side');if(!d)return;d.open=true;sd.scrollTop=d.getBoundingClientRect().top-sd.getBoundingClientRect().top+sd.scrollTop-$('shh').offsetHeight-8;document.querySelectorAll('#snav button').forEach(function(x){x.classList.toggle('on',x===b)});setTimeout(snavSpy,600)});$('side').addEventListener('scroll',snavSpy,{passive:true});$('sheetDone').addEventListener('click',closeSheet);
  (function(){var h=$('shh'),y0=null;h.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});h.addEventListener('touchend',function(e){if(y0!==null&&e.changedTouches[0].clientY-y0>50)closeSheet();y0=null})})();
  addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
 function dsegs(){var d=document.documentElement.classList.contains('plight')?'pure plight':'pure';document.querySelectorAll('#dsg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-d')===d)})}
