@@ -534,13 +534,102 @@ html.pure .gauge .gh{position:absolute;top:6px;width:2px;height:14px;margin-left
 html.pure .gauge .gk{position:absolute;top:22px;font-style:normal;font-size:11px;color:var(--text2);transform:translateX(-50%);pointer-events:none}
 html.pure .gauge .gtip{position:absolute;bottom:32px;left:0;width:240px;max-width:100%;padding:10px 12px;border-radius:12px;background:var(--surface);color:var(--text);font-size:13px;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.35);border:1px solid var(--grid);opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}
 html.pure .gauge .gtip.on{opacity:1}html.pure .gauge .gtip .gb{font-weight:700;margin-right:6px}html.pure .gauge .gtip .gb.r{color:var(--warn)}html.pure .gauge .gtip .gb.o{color:#e06a00}html.pure .gauge .gtip .gb.y{color:#c58a00}html.pure .gauge .gtip .gb.g{color:var(--pos)}html.pure .gauge .gtip span{color:var(--text2)}html.pure .gauge .gtip small{display:block;margin-top:4px;color:var(--text2);font-size:11px}
+
+/* ---- Guided flow (0.90) ---- */
+body.wzon{overflow:hidden}
+.wz{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:200;background:var(--bg);color:var(--text);display:flex;justify-content:center}
+.wz[hidden]{display:none}
+.wzbox{display:flex;flex-direction:column;width:100%;max-width:560px;height:100%;padding:0 24px}
+.wzhd{display:flex;align-items:center;gap:12px;min-height:56px;padding-top:env(safe-area-inset-top)}
+.wzback{width:44px;height:44px;margin-left:-12px;border:0;background:transparent;color:var(--text);font-size:34px;line-height:1;cursor:pointer;border-radius:22px}
+.wzback[hidden]{visibility:hidden;display:block}
+.wzprog{flex:1;display:flex;gap:4px}.wzprog i{flex:1;height:3px;border-radius:2px;background:var(--line)}.wzprog i.on{background:var(--accent)}
+.wzskip{border:0;background:transparent;color:var(--accent);font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 0 0 8px;cursor:pointer}
+.wzskip[hidden]{display:none}
+.wz.intro .wzprog{visibility:hidden}
+.wzmain{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 0 24px;outline:0}
+.wzk{font-size:13px;font-weight:600;color:var(--text2);margin:8px 0 10px;letter-spacing:.01em}
+.wzq{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;outline:0}
+.wzq.big{font-size:34px;letter-spacing:-.03em;margin-top:12px}
+.wzs{font-size:15px;line-height:1.45;color:var(--text2);margin:0 0 28px}
+.wzi{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding:4px 0 8px;transition:border-color .2s}
+.wzi:focus-within{border-bottom-color:var(--accent);box-shadow:0 1px 0 0 var(--accent)}
+.wzi input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:18px;font-weight:600;padding:6px 0;outline:0}
+.wzi.main input{font-size:48px;font-weight:800;letter-spacing:-.04em;padding:0}
+.wzi input::placeholder{color:var(--text2);opacity:.45}
+.wzu{font-size:17px;font-weight:600;color:var(--text2)}.wzi.main .wzu{font-size:24px}
+.wzchips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.wzchip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--input);color:var(--text);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.wzchip.on{background:var(--accent);border-color:var(--accent);color:var(--on-ac,#fff)}
+.wzchip.on::before{content:"\2713\00a0"}
+.wze{min-height:20px;margin:10px 0 0;font-size:14px;color:var(--warn)}
+.wzh2{font-size:13px;line-height:1.45;color:var(--text2);margin:8px 0 0}
+.wzh2[hidden]{display:none}
+.wzmorebtn{display:block;width:100%;text-align:left;min-height:48px;margin:16px 0 0;padding:0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--accent);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.wzmorebtn[hidden]{display:none}
+.wzmore{padding:4px 0 8px}.wzmore[hidden]{display:none}
+.wzx{margin:0 0 20px}
+.wzl{display:block;font-size:14px;font-weight:600;color:var(--text);margin:0 0 2px}
+.wzseg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--input)}
+.wzseg button{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.wzseg button.on{background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.wzteaser{font-size:15px;line-height:1.45;padding:14px 16px;border-radius:14px;background:var(--input);margin:0 0 24px}
+.wzteaser b{font-weight:800}
+.wzft{padding:12px 0 calc(env(safe-area-inset-bottom) + 16px);background:var(--bg)}
+.wzcta{display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--fill,#0071e3);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:opacity .2s,transform .15s}
+.wzcta:disabled{opacity:.35;cursor:default}
+.wzcta.pulse{transform:scale(1.02)}
+.wzlang{display:none;justify-content:center;gap:4px;margin-top:12px}.wz.intro .wzlang{display:flex}
+.wzlang button{min-height:44px;min-width:44px;border:0;border-radius:10px;background:transparent;color:var(--text2);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.wzlang button.on{color:var(--text);background:var(--input)}
+.wzintro .wzs{margin-bottom:24px}
+.wzlogo{width:40px;height:40px;border-radius:50%;border:5px solid var(--accent);margin:16px 0 8px;box-shadow:0 0 24px rgba(10,132,255,.45)}
+.wzprev{display:flex;gap:16px;align-items:center;padding:16px;border-radius:18px;background:var(--input);margin:0 0 24px}
+.wzpv{font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1}.wzpv span{font-size:24px;color:var(--accent)}
+.wzprev p{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--text2)}
+.wzpb{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:10px;background:var(--line);color:var(--text)}
+.wzlist{list-style:none;margin:0;padding:0}.wzlist li{position:relative;padding:10px 0 10px 28px;font-size:15px;border-top:1px solid var(--line)}
+.wzlist li::before{content:"\2713";position:absolute;left:2px;top:10px;color:var(--accent);font-weight:800}
+.wzcalc{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;gap:18px;color:var(--text2);font-size:16px}
+.wzspin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:wzs .8s linear infinite}
+@keyframes wzs{to{transform:rotate(360deg)}}
+@keyframes wzf{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes wzb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.wzmain.fwd{animation:wzf .22s cubic-bezier(.2,.8,.2,1)}.wzmain.bwd{animation:wzb .22s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.wzmain.fwd,.wzmain.bwd{animation:none}.wzspin{animation-duration:2s}}
+@media (min-width:960px){.wz{align-items:center}.wzbox{height:auto;max-height:92vh;padding:8px 40px 24px;border-radius:24px;background:var(--bg)}.wz{background:var(--surface)}.wzmain{flex:0 1 auto}.wzcalc{min-height:320px}}
+html.pure .wz h1::before{display:none}
+html.pure .wz .wzi input,html.pure .wz .wzi input:focus{box-shadow:none;border:0;padding:6px 0;background:transparent;width:auto;height:auto}
+html.pure .wz .wzi.main input,html.pure .wz .wzi.main input:focus{padding:0;font-size:48px;font-weight:800}
+.wzpv{white-space:nowrap}
+.wzlogo{box-shadow:none}
+/* result page entry points */
+html.pure .chip.topx#goWz{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--line)}
+html.pure #quick{background:none;border:0;box-shadow:none;padding:0;gap:8px}
+html.pure #quick .eyebrow{margin:0}
+html.pure #quick .qchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:2px 20px}
+#quick .qchips::-webkit-scrollbar{display:none}
+#quick .qc{flex:none;white-space:nowrap;min-height:44px}
+#quick .qest{font-size:13px;color:var(--text2);margin:0}
+#quick .qrow{gap:20px}#quick .qlink{font-size:14px;min-height:40px}
+@media (max-width:959px){body.wzdone .sub,body.wzdone .privl{display:none}}
+.wzmain{scrollbar-width:none}.wzmain::-webkit-scrollbar{display:none}
+#quick .qchips{display:flex;flex-wrap:wrap;gap:8px}
+#quick .qc{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--input);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+#quick .qc.est::after{content:"*";color:var(--warn)}
+#quick .qrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#quick .qlink{border:0;background:transparent;color:var(--accent);font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0;cursor:pointer}
+.cmpb{display:inline-block;margin:10px 0 0;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.wacts{display:flex;gap:16px;justify-content:flex-end;align-items:center}
+@media (max-width:959px){.wacts{grid-column:1/-1}}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translate(-50%,20px);max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;background:var(--text);color:var(--bg);font-size:14px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:150}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 
 </head>
 <body>
 <div class="wrap">
-<div class="top"><h1>Financial Life Planner</h1><div class="topr"><button type="button" class="chip topx" id="goExp" data-en="Save & share">Speichern & teilen</button><div class="seg lang dsg" id="dsg" role="group" aria-label="Design"><button data-d="pure plight" data-en="Light">Hell</button><button data-d="pure" data-en="Dark">Dunkel</button></div><div class="seg lang" id="lang" role="group" aria-label="Sprache / Language"><button data-l="de">DE</button><button data-l="en">EN</button></div></div></div>
-<p class="sub" data-en="Does your money last in retirement? Enter your numbers, the result updates instantly.">Reicht dein Geld im Ruhestand? Trag deine Zahlen ein, das Ergebnis rechnet sofort mit.</p><p class="privl" data-en="All inputs stay on your device.">Alle Eingaben bleiben auf deinem Gerät.</p>
+<div class="top"><h1>Financial Life Planner</h1><div class="topr"><button type="button" class="chip topx" id="goWz" data-wzstart="1" data-en="Guided start">Geführt neu starten</button><button type="button" class="chip topx" id="goExp" data-en="Save & share">Speichern & teilen</button><div class="seg lang dsg" id="dsg" role="group" aria-label="Design"><button data-d="pure plight" data-en="Light">Hell</button><button data-d="pure" data-en="Dark">Dunkel</button></div><div class="seg lang" id="lang" role="group" aria-label="Sprache / Language"><button data-l="de">DE</button><button data-l="en">EN</button></div></div></div>
+<p class="sub" data-en="Tap any input to change it. The result updates instantly.">Tippe auf eine Angabe, um sie zu ändern. Das Ergebnis rechnet sofort mit.</p><p class="privl" data-en="All inputs stay on your device.">Alle Eingaben bleiben auf deinem Gerät.</p>
 <div id="nojs"><b>Diese Seite braucht einen Browser mit JavaScript.</b> Dateivorschauen (Slack, Mail, "Dateien"-App, Quick Look) führen sie nicht aus und zeigen sie leer. Öffne sie in Safari oder Chrome.<br><br><b>This page needs a browser with JavaScript.</b> File previews (Slack, Mail, Files app, Quick Look) do not run it and show it empty. Open it in Safari or Chrome.</div>
 <div id="hint" class="hint" data-en="You are seeing example values. Replace them with your own numbers in &quot;Your start&quot;, &quot;Your goal&quot; and &quot;Savings plans&quot;. A short note under each field explains what is meant.">Du siehst Beispielwerte. Ersetze sie in den Feldern "Dein Start", "Dein Ziel" und "Sparpläne" durch deine eigenen Zahlen. Unter jedem Feld steht kurz, was gemeint ist.</div>
 <div id="err"></div>
@@ -683,13 +772,19 @@ html.pure .gauge .gtip.on{opacity:1}html.pure .gauge .gtip .gb{font-weight:700;m
 <li><b>Not included:</b> church tax, exact income tax on pension and rent (flat deduction), contribution ceiling for voluntarily insured members, distributing ETFs, exchange rates, bonds and single stocks as separate asset classes, inheritance, property value, the Altersvorsorgedepot.</li>
 <li><b>As of:</b> December 2026.</li></ol></div>
 </details></section>
-<p class="ver" id="ver">Version 0.87 · 19.12.2026</p>
+<p class="ver" id="ver">Version 0.90 · 19.12.2026</p>
 </div>
 <section id="printSum" class="printonly"></section>
 <div id="expBack"></div><section class="card" id="expCard"><div class="exh"><h2 data-en="Save or share your plan">Plan speichern oder teilen</h2><button type="button" class="xbtn" id="expClose" aria-label="Schließen">×</button></div><p class="note" data-en="The link contains your inputs. Bookmark it or send it to someone. For a check by an AI assistant (ChatGPT, Claude, Gemini), copy the summary.">Der Link enthält deine Eingaben. Leg ihn als Lesezeichen ab oder schick ihn weiter. Für eine Prüfung durch eine KI (ChatGPT, Claude, Gemini) kopierst du die Zusammenfassung.</p>
 <div class="expb"><button type="button" class="chip topx" id="btnLink" data-en="Share a link with my values">Link mit meinen Werten teilen</button><button type="button" class="chip" id="btnAi" data-en="Copy summary for an AI check">Zusammenfassung für KI-Check kopieren</button></div><p class="note" id="expMsg"></p><p class="note priv" data-en="Privacy: nothing is stored on a server or tracked. The link carries your numbers (not encrypted), never expires and cannot be revoked.">Datenschutz: Nichts wird auf einem Server gespeichert oder getrackt. Der Link trägt deine Zahlen (nicht verschlüsselt), läuft nie ab und lässt sich nicht zurückrufen.</p></section>
 <nav class="bnav" id="bnav"><button data-go="side" data-en="Inputs">Eingaben</button><button data-go="res" data-en="Results">Ergebnis</button><button data-go="expCard" data-en="Share">Teilen</button></nav>
 <div id="tip"></div>
+<div id="wz" class="wz" role="dialog" aria-modal="true" aria-labelledby="wzQ" hidden><div class="wzbox">
+<div class="wzhd"><button type="button" class="wzback" id="wzBack" aria-label="Zurück" data-en-aria="Back">&#8249;</button><div class="wzprog" id="wzProg" aria-hidden="true"></div><button type="button" class="wzskip" id="wzSkip"></button></div>
+<div class="wzmain" id="wzMain"></div>
+<div class="wzft"><button type="button" class="wzcta" id="wzNext"></button><div class="wzlang" id="wzLang"></div></div>
+</div></div>
+
 <script>
 // ---- Simulation core (monthly): ETF pot with tax basis + Tagesgeld pot (interest taxed yearly), cash is used first ----
 var TAX = 0.26375, TF = 0.70;
@@ -875,8 +970,8 @@ function needInfo0(pi){var p=RES[pi][1].p,r=RES[pi].mc.rate;if(p.contribEndAge<=
 function mcRateCrash(p,n){var dY=p.drawStart-p.age0,c=N('c1E')/100;return mcRate(p,n,function(rp){if(dY>=0&&dY<rp.length)rp[dY]=c})}
 var WIFN=500;
 function wifList(pi){var p=RES[pi][1].p,pl=PL[pi],m=Math.max(50,Math.round(p.monthly*0.1/10)*10),L=[];
- if(p.drawStart+1<=Math.min(70,p.endAge-2))L.push({id:'later',t:T('1 Jahr später auszahlen','Withdraw 1 year later'),q:tweak(p,{drawStart:p.drawStart+1}),apply:function(){if(st[pl.d]!==''&&+st[pl.d]>0)st[pl.d]=+st[pl.d]+1;else st.drawStart=N('drawStart')+1}});
- if(p.contribEndAge>p.age0)L.push({id:'save',t:T(f50(m)+' mehr pro Monat sparen',f50(m)+' more saved per month'),q:tweak(p,{monthly:p.monthly+m}),apply:function(){st[pl.m]=N(pl.m)+m}});
+ if(p.drawStart+1<=Math.min(70,p.endAge-2))L.push({id:'later',cmp:'d:'+(p.drawStart+1),t:T('1 Jahr später auszahlen','Withdraw 1 year later'),q:tweak(p,{drawStart:p.drawStart+1}),apply:function(){if(st[pl.d]!==''&&+st[pl.d]>0)st[pl.d]=+st[pl.d]+1;else st.drawStart=N('drawStart')+1}});
+ if(p.contribEndAge>p.age0)L.push({id:'save',cmp:'m:'+(p.monthly+m),t:T(f50(m)+' mehr pro Monat sparen',f50(m)+' more saved per month'),q:tweak(p,{monthly:p.monthly+m}),apply:function(){st[pl.m]=N(pl.m)+m}});
  L.push({id:'less',t:T('10 % weniger Wunsch-Einkommen ('+f50(p.lifestyle*0.9)+')','10% lower desired income ('+f50(p.lifestyle*0.9)+')'),q:tweak(p,{lifestyle:p.lifestyle*0.9}),apply:function(){st.lifestyle=Math.round(N('lifestyle')*0.9/50)*50}});
  if(p.endAge+5<=100)L.push({id:'age',t:T('Geld soll 5 Jahre länger reichen (bis '+(p.endAge+5)+')','Money should last 5 years longer (to '+(p.endAge+5)+')'),q:tweak(p,{endAge:p.endAge+5}),apply:function(){st.endAge=N('endAge')+5}});
  if(!(p.flex>0))L.push({id:'flex',t:T('In Jahren nach einem Börsenminus 10 % weniger ausgeben','Spend 10% less in years after a market loss'),q:tweak(p,{flex:0.1}),apply:function(){st.flex=10}});
@@ -1299,8 +1394,12 @@ $('split').textContent=t}
 function assets(){var s=N('start'),c=N('cash');$('assets').textContent=T('Zusammen ','Together ')+fM(s+c)+T(': ',': ')+fM(s)+T(' in ETFs und ',' in ETFs and ')+fM(c)+T(' Tagesgeld. Ausgezahlt wird zuerst aus dem Tagesgeld.',' in cash. Withdrawals come from cash first.')}
 function isExample(){return ['age0','start','cash','mA','lifestyle','pension','drawStart','yA'].every(function(k){return String(st[k])===String(DEF[k])})}
 function exampleText(){return T('Beispielrechnung für '+N('age0')+' Jahre, '+fM(N('start')+N('cash'))+' Erspartes und '+fM(N('mA'))+' Sparrate pro Monat. Ersetze die Werte durch deine eigenen.','Example for age '+N('age0')+', '+fM(N('start')+N('cash'))+' saved and '+fM(N('mA'))+' saved per month. Replace the values with your own.')}
-function quick(){var ex=isExample();$('quickTxt').textContent=ex?exampleText():T(N('age0')+' Jahre · '+fM(N('start')+N('cash'))+' Vermögen · Wunsch-Einkommen '+fM(N('lifestyle'))+' pro Monat ab '+Math.round(N('drawStart')),'Age '+N('age0')+' · '+fM(N('start')+N('cash'))+' saved · goal '+fM(N('lifestyle'))+' per month from '+Math.round(N('drawStart')));
- $('editBtn').textContent=ex?T('Eigene Werte eintragen','Enter your own values'):T('Ändern','Change');var hi=$('hint');if(hi)hi.textContent=exampleText();var ey=document.querySelector('#quick .eyebrow');if(ey)ey.textContent=ex?T('Beispiel','Example'):T('Deine Angaben','Your inputs')}
+function quick(){var ex=isExample(),q=$('quickTxt'),eb=$('editBtn');if(!q)return;var hi=$('hint');if(hi)hi.textContent=exampleText();var ey=document.querySelector('#quick .eyebrow');if(ey)ey.textContent=ex?T('Beispiel','Example'):T('Deine Angaben','Your inputs');var pe=false;try{pe=localStorage.getItem('flp.penEst')==='1'}catch(e){}
+ if(typeof WZ!=='undefined'&&WZ.link&&!WZ.linkSeen){q.innerHTML='<p class="qt">'+T('Du siehst die Zahlen aus einem geteilten Link.','You are looking at numbers from a shared link.')+'</p><div class="qrow"><button type="button" class="chip" data-wzstart="1">'+T('Mit meinen Zahlen rechnen','Use my own numbers')+'</button></div>';if(eb)eb.style.display='none';return}
+ if(ex){q.innerHTML='<p class="qt">'+T('Das ist eine Beispielrechnung.','This is an example.')+'</p><div class="qrow"><button type="button" class="chip" data-wzstart="1">'+T('Mit meinen Zahlen rechnen','Use my own numbers')+'</button></div>';if(eb)eb.style.display='none';return}
+ if(eb){eb.style.display='none'}
+ var c=function(i,t,cl){return '<button type="button" class="qc'+(cl?' '+cl:'')+'" data-wzs="'+i+'">'+t+'</button>'};
+ q.innerHTML='<div class="qchips">'+c(0,N('age0')+T(' Jahre',' yrs'))+c(1,fM(N('start')+N('cash')))+c(2,fM(N(PL[0].m))+T(' / Monat',' / month'))+c(3,fM(N('lifestyle'))+T(' ab ',' from ')+Math.round(N('drawStart')))+c(4,T('Rente ','Pension ')+fM(N('pension')),pe?'est':'')+'</div>'+(pe?'<p class="qt qest">'+T('* Rente geschätzt. Tippe drauf, um deinen Wert einzutragen.','* Pension estimated. Tap it to enter yours.')+'</p>':'')+'<div class="qrow"><button type="button" class="qlink" id="qAll">'+T('Alle Angaben','All inputs')+'</button><button type="button" class="qlink" data-wzstart="1">'+T('Neu starten','Start over')+'</button></div>'}
 function snavSecs(){return [].slice.call(document.querySelectorAll('#side > details.sec')).filter(function(d){return getComputedStyle(d).display!=='none'})}
 function snavRender(){var el=$('snav');if(!el)return;var L=[T('Start','Start'),T('Ziel','Goal'),T('Sparpläne','Savings plans'),T('Experte','Expert')],S=snavSecs();el.innerHTML=S.map(function(d,i){return '<button type="button" data-sn="'+i+'">'+(L[i]||'')+'</button>'}).join('');snavSpy()}
 function snavSpy(){var sd=$('side'),S=snavSecs(),hh=$('shh').offsetHeight,cur=0,top=sd.getBoundingClientRect().top;S.forEach(function(d,i){if(d.getBoundingClientRect().top-top-hh<=24)cur=i});if(sd.scrollTop+sd.clientHeight>=sd.scrollHeight-4)cur=S.length-1;document.querySelectorAll('#snav button').forEach(function(b,i){b.classList.toggle('on',i===cur)})}
@@ -1351,12 +1450,17 @@ function needRender(){var e=$('need'),n=$('nopen');if(!e||!RES.length)return;var
  else if(NEED.kind==='more')e.textContent=T('Für 80 % bräuchtest du '+f50(NEED.need)+' statt '+f50(NEED.cur)+' pro Monat.','For 80% you would need '+f50(NEED.need)+' instead of '+f50(NEED.cur)+' per month.');
  else if(NEED.kind==='atmax')e.textContent=T('Du sparst schon viel. Mehr ist kaum realistisch, siehe Stellschrauben.','You already save a lot. More is hardly realistic, see the levers below.');
  else e.textContent=T('Mehr sparen allein reicht nicht: Mit '+f50(NEED.cap)+' statt '+f50(NEED.cur)+' pro Monat wären es ca. '+Math.round(NEED.capRate*100)+' %. Siehe Stellschrauben.','Saving more is not enough on its own: '+f50(NEED.cap)+' instead of '+f50(NEED.cur)+' per month gives about '+Math.round(NEED.capRate*100)+'%. See the levers below.');
+ if(NEED&&RES.length<3&&typeof cmpBtn==='function'){var nx=PL[RES.length].n,cur=N(PL[ui.plan].m),pd=planDraw(PL[ui.plan]),bt='',r50=function(x){return Math.round(x/50)*50},hasM=function(v){return RES.some(function(r,i){return Math.round(N(PL[i].m))===v&&planDraw(PL[i])===pd})},hasD=function(v){return RES.some(function(r,i){return planDraw(PL[i])===v&&N(PL[i].m)===cur})};
+  if((NEED.kind==='more'||NEED.kind==='less')&&Math.abs(NEED.need-cur)>=50){if(!hasM(r50(NEED.need)))bt=cmpBtn('m:'+r50(NEED.need),T('+ '+f50(NEED.need)+' pro Monat als '+nx+' vergleichen','+ Compare '+f50(NEED.need)+' per month as '+nx))}
+  else if(NEED.kind==='cap'){if(!hasM(r50(NEED.cap)))bt=cmpBtn('m:'+r50(NEED.cap),T('+ '+f50(NEED.cap)+' pro Monat als '+nx+' vergleichen','+ Compare '+f50(NEED.cap)+' per month as '+nx))}
+  else if(pd-2>N('age0')+1&&!hasD(pd-2))bt=cmpBtn('d:'+(pd-2),T('+ 2 Jahre früher auszahlen als '+nx+' vergleichen','+ Compare withdrawing 2 years earlier as '+nx));
+  if(bt)e.innerHTML=e.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<br>'+bt}
  if(!n)return;if(NOPEN===null||p.pension<=0){n.innerHTML='';return}
  n.innerHTML=NOPEN===undefined?T('Ohne gesetzliche Rente: wird berechnet …','Without state pension: calculating …'):T('Ohne gesetzliche Rente: ','Without state pension: ')+'<b>'+Math.round(NOPEN*100)+T(' %','%')+'</b>'}
 var WIF=null,WIFJOB=0;
 function wifRender(){var el=$('wif');if(!el)return;if(!WIF){el.innerHTML='<p class="note">'+T('Wird berechnet …','Calculating …')+'</p>';return}var base=RES[ui.plan].mc.rate*100;
  var RW=WIF.map(function(w,i){if(w.d===undefined)return '<div class="wrow"><span>'+w.t+'</span><span class="wv">…</span><button class="wa" hidden></button></div>';var d=Math.round(w.d),nv=Math.max(0,Math.min(100,Math.round(base+w.d)));
-  return '<div class="wrow"><span>'+w.t+'</span><span class="wv">'+T('ca. ','about ')+nv+T(' %','%')+'<span class="wd '+(d>0?'up':d<0?'dn':'eq')+'">'+(d>0?'+':d<0?'\u2212':'±')+Math.abs(d)+'</span></span><button type="button" class="wa" data-wi="'+i+'"'+(w.apply?'':' hidden')+'>'+T('Übernehmen','Apply')+'</button></div>'});el.innerHTML=RW.join('')}
+  return '<div class="wrow"><span>'+w.t+'</span><span class="wv">'+T('ca. ','about ')+nv+T(' %','%')+'<span class="wd '+(d>0?'up':d<0?'dn':'eq')+'">'+(d>0?'+':d<0?'\u2212':'±')+Math.abs(d)+'</span></span><span class="wacts"><button type="button" class="wa" data-wi="'+i+'"'+(w.apply?'':' hidden')+'>'+T('Übernehmen','Apply')+'</button>'+(w.cmp&&RES.length<3?'<button type="button" class="wa" data-cmp="'+w.cmp+'">'+T('Vergleichen','Compare')+'</button>':'')+'</span></div>'});el.innerHTML=RW.join('')}
 function wifRun(){var job=++WIFJOB,L=wifList(ui.plan),p=RES[ui.plan][1].p,b=null,i=0;WIF=L;wifRender();
  (function step(){if(job!==WIFJOB)return;try{if(b===null)b=mcRate(p,WIFN);else{var w=L[i++];w.d=((w.crash?mcRateCrash(w.q,WIFN):mcRate(w.q,WIFN))-b)*100;anchored(wifRender)}}catch(x){return}if(i<L.length)setTimeout(step,0)})()}
 function drawCharts(){chart3();readouts()}
@@ -1373,7 +1477,7 @@ function planShort(i){var ps=RES.map(function(r){return r[1].p}),p=ps[i],eur=nf(
   [function(q){return q.extra},function(){return p.extra>0?'+'+nf(p.extra)+' €':T('ohne Extra','no extra')}],[function(q){return q.monthlyCash||0},function(){return '+'+nf(p.monthlyCash||0)+T(' € TG',' € cash')}]];
  for(var a=0;a<A.length;a++){var f=A[a][0];if(same.some(function(q){return f(q)!==f(p)}))return eur+' · '+A[a][1]()}
  return eur+T('/Monat','/month')}
-function pswitchRender(){var el=$('pswitch');if(!el||!RES.length)return;var n=RES.length;el.innerHTML=RES.map(function(rs,i){var pc=Math.round(rs.mc.rate*100),b2=band(rs.mc.rate);return '<button type="button" role="radio" aria-checked="'+(i===ui.plan)+'" data-pf="'+i+'" class="'+(i===ui.plan?'on':'')+'"'+(n===1?' disabled':'')+' aria-label="'+PL[i].n+', '+planShort(i)+', '+pc+' %"><span class="pr1"><i class="pm" style="background:var('+PL[i].c+')"></i>'+PL[i].n+'<b class="pc-'+b2[0]+'">'+pc+T(' %','%')+'</b></span><span class="pr2">'+planShort(i)+'</span></button>'}).join('')}
+function pswitchRender(){var el=$('pswitch');if(!el||!RES.length)return;var n=RES.length;el.style.display=n>1?'':'none';el.innerHTML=RES.map(function(rs,i){var pc=Math.round(rs.mc.rate*100),b2=band(rs.mc.rate);return '<button type="button" role="radio" aria-checked="'+(i===ui.plan)+'" data-pf="'+i+'" class="'+(i===ui.plan?'on':'')+'"'+(n===1?' disabled':'')+' aria-label="'+PL[i].n+', '+planShort(i)+', '+pc+' %"><span class="pr1"><i class="pm" style="background:var('+PL[i].c+')"></i>'+PL[i].n+'<b class="pc-'+b2[0]+'">'+pc+T(' %','%')+'</b></span><span class="pr2">'+planShort(i)+'</span></button>'}).join('')}
 function render(){planVis();quick();assets();planSel();split();stressNote();assume();verdict();kpis();recsHtml();table();legends();probRender();startMorph();chart1();chart3();readouts();segs();sums();pswitchRender();needRender();wifRender()}
 function tip(html,x,y){var t=$('tip');if(!html){t.style.display='none';return}t.innerHTML=html;t.style.display='block';var w=t.offsetWidth;t.style.left=Math.max(6,Math.min(innerWidth-w-6,x-w/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 function hook(id,getF,setH,rowsFn){
@@ -1416,7 +1520,7 @@ $('plans').addEventListener('click',function(e){var x=e.target.closest&&e.target
  for(var k=r;k<n-1;k++){['y','m','k','e','f','x','d'].forEach(function(f){st[PL[k][f]]=st[PL[k+1][f]]})}st.nPlans=Math.max(1,n-1);if(ui.plan>=st.nPlans)ui.plan=0;fill();planVis();save();schedule()},true);
 var onb=false;try{onb=!localStorage.getItem('flp.onboarded')&&!localStorage.getItem('flp.v6')}catch(e){}/* input-first onboarding retired: results with example values come first */
 $('goRes').addEventListener('click',endOnboard);
-$('editBtn').addEventListener('click',openSheet);$('snav').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sn]');if(!b)return;var d=snavSecs()[+b.getAttribute('data-sn')],sd=$('side');if(!d)return;d.open=true;sd.scrollTop=d.getBoundingClientRect().top-sd.getBoundingClientRect().top+sd.scrollTop-$('shh').offsetHeight-8;document.querySelectorAll('#snav button').forEach(function(x){x.classList.toggle('on',x===b)});setTimeout(snavSpy,600)});$('side').addEventListener('scroll',snavSpy,{passive:true});$('sheetDone').addEventListener('click',closeSheet);
+$('editBtn').addEventListener('click',openSheet);$('quick').addEventListener('click',function(e){if(e.target&&e.target.id==='qAll')openSheet()});$('snav').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sn]');if(!b)return;var d=snavSecs()[+b.getAttribute('data-sn')],sd=$('side');if(!d)return;d.open=true;sd.scrollTop=d.getBoundingClientRect().top-sd.getBoundingClientRect().top+sd.scrollTop-$('shh').offsetHeight-8;document.querySelectorAll('#snav button').forEach(function(x){x.classList.toggle('on',x===b)});setTimeout(snavSpy,600)});$('side').addEventListener('scroll',snavSpy,{passive:true});$('sheetDone').addEventListener('click',closeSheet);
  (function(){var h=$('shh'),y0=null;h.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});h.addEventListener('touchend',function(e){if(y0!==null&&e.changedTouches[0].clientY-y0>50)closeSheet();y0=null})})();
  addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
 function dsegs(){var d=document.documentElement.classList.contains('plight')?'pure plight':'pure';document.querySelectorAll('#dsg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-d')===d)})}
@@ -1430,4 +1534,110 @@ fill();segs();go();sideFit();
  if(matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){try{drawCharts()}catch(e){}})}
 window.addEventListener('error',function(e){var x=$('err');if(x){x.style.display='block';x.textContent=T('Fehler: ','Error: ')+e.message}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+// ---- Guided input flow (v0.90): intro + 5 questions, then the results page. Same state (st) as the input sheet. ----
+var WZ={i:-1,mode:'first',touched:{},open:false};
+function wzEl(id){return document.getElementById(id)}
+function wzMoney(v){return groupInt(Math.round(+v))+' €'}
+function wzSteps(){var ds=Math.round(N('drawStart'));return [
+ {k:'age0',q:T('Wie alt bist du?','How old are you?'),s:T('Damit rechnen wir, wie viele Jahre dein Geld noch wachsen kann.','This tells us how many years your money can still grow.'),u:T('Jahre','years'),ph:'35',focus:1,
+  more:T('Geld aus dem Vermögen ab '+ds+' · ändern','Money from your savings from '+ds+' · change'),
+  extra:[{k:'drawStart',l:T('Geld aus dem Vermögen ab Alter','Money from your savings from age'),u:T('Jahre','years'),chips:[60,63,65,67]}]},
+ {k:'start',q:T('Was hast du schon im ETF-Depot?','How much is in your ETF portfolio?'),s:T('Ungefähr reicht. Der Wert steht in deiner Broker-App.','A rough number is fine. Your broker app shows it.'),u:'€',ph:T('z. B. 20.000','e.g. 20,000'),money:1,focus:1,chips:[[T('Noch nichts','Nothing yet'),0]],
+  more:T('+ Tagesgeld oder Einzahlungen angeben','+ Add cash savings or paid-in amount'),
+  extra:[{k:'cash',l:T('Tagesgeld heute (ohne Notgroschen)','Cash savings today (excluding emergency fund)'),u:'€',money:1},{k:'paidIn',l:T('Davon im Depot selbst eingezahlt','Of the portfolio, paid in by you'),u:'€',money:1,h:T('Für die Steuer beim Verkauf. Leer lassen, dann schätzen wir.','For the tax on sales. Leave empty and we estimate it.')}]},
+ {k:'mA',q:T('Wie viel sparst du pro Monat in ETFs?','How much do you put into ETFs each month?'),s:T('Dein Sparplan bis zur Auszahlung.','Your savings plan until withdrawals start.'),u:'€',ph:T('z. B. 250','e.g. 250'),money:1,chips:[100,250,500,1000],
+  more:T('+ Tagesgeld-Sparrate, Sonderzahlung, Inflation','+ Cash savings, extra payment, inflation'),
+  extra:[{k:'saveInfl',seg:[['0',T('Sparrate bleibt gleich','Rate stays the same')],['1',T('Steigt mit Inflation','Rises with inflation')]]},{k:'kA',l:T('Tagesgeld-Sparrate pro Monat','Cash savings per month'),u:'€',money:1},{k:'eA',l:T('Sonderzahlung pro Jahr in den ETF','Extra payment per year into the ETF'),u:'€',money:1,h:T('Zum Beispiel Bonus oder Weihnachtsgeld.','For example a bonus or Christmas pay.')}]},
+ {k:'lifestyle',q:T('Wie viel willst du im Ruhestand pro Monat ausgeben?','How much do you want to spend per month in retirement?'),s:T('Netto, in heutiger Kaufkraft: so, als wärst du heute schon im Ruhestand.','Net, in today\'s purchasing power: as if you were retired today.'),u:'€',ph:T('z. B. 2.500','e.g. 2,500'),money:1,chips:[2000,2500,3000,4000],teaser:1,net:1,
+  more:T('+ Wie lange soll das Geld reichen?','+ How long should the money last?'),
+  extra:[{k:'endAge',l:T('Geld soll reichen bis Alter','Money should last until age'),u:T('Jahre','years'),chips:[85,90,95]}]},
+ {k:'pension',q:T('Wie hoch wird deine gesetzliche Rente?','How much state pension will you get?'),s:T('Brutto pro Monat. Steht in deiner Renteninformation unter „Höhe Ihrer künftigen Regelaltersrente“.','Gross per month, as stated in your pension statement.'),u:'€',ph:T('z. B. 1.500','e.g. 1,500'),money:1,pen:1,chips:[[T('Weiß ich nicht','I don\'t know'),'est'],[T('Keine','None'),0]],
+  more:T('+ Rentenbeginn, weitere Einnahmen','+ Pension start, other income'),
+  extra:[{k:'pensionAge',l:T('Rente ab Alter','Pension from age'),u:T('Jahre','years'),chips:[63,65,67]},{k:'other',l:T('Weitere Einnahmen brutto pro Monat','Other income, gross per month'),u:'€',money:1,h:T('Zum Beispiel Betriebsrente oder Miete.','For example a company pension or rent.')},{k:'otherAge',l:T('Weitere Einnahmen ab Alter','Other income from age'),u:T('Jahre','years')}]}
+]}
+function wzVal(k,main){var v=st[k];if(main&&WZ.mode==='first'&&!WZ.touched[k])return '';if(v===''||v==null)return '';return FMT[k]?groupInt(Math.round(+v)):String(v)}
+function wzField(f,main){var id='wz_'+f.k,ip=f.money||FMT[f.k]?'numeric':'numeric';
+ if(f.seg){var cur=String(st[f.k]);return '<div class="wzseg" data-k="'+f.k+'">'+f.seg.map(function(o){return '<button type="button" data-sv="'+o[0]+'" class="'+(cur===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'}
+ var ch=(f.chips||[]).map(function(c){var lab=Array.isArray(c)?c[0]:(f.money?wzMoney(c):String(c)),v=Array.isArray(c)?c[1]:c;var on=(v!=='est'&&String(v)===String(st[f.k])&&(!main||WZ.mode==='edit'||WZ.touched[f.k]))||(v==='est'&&f.k==='pension'&&wzPenEst()&&WZ.touched.pension);return '<button type="button" class="wzchip'+(on?' on':'')+'" data-k="'+f.k+'" data-cv="'+v+'">'+lab+'</button>'}).join('');
+ return (main?'':'<label class="wzl" for="'+id+'">'+f.l+'</label>')+'<div class="wzi'+(main?' main':'')+'"><input id="'+id+'" data-k="'+f.k+'" type="text" inputmode="'+ip+'" pattern="[0-9]*" enterkeyhint="'+(main?'next':'done')+'" autocomplete="off" placeholder="'+(f.ph||'')+'" value="'+wzVal(f.k,main)+'"><span class="wzu">'+(f.u||'')+'</span></div>'+(ch?'<div class="wzchips">'+ch+'</div>':'')+(f.h?'<p class="wzh2">'+f.h+'</p>':'')}
+function wzProgress(){var h='';for(var k=0;k<5;k++)h+='<i class="'+(k<=WZ.i?'on':'')+'"></i>';return h}
+function wzIntro(){return '<div class="wzintro"><div class="wzlogo" aria-hidden="true"></div><h1 class="wzq big" id="wzQ" tabindex="-1">'+T('Reicht dein Geld im Ruhestand?','Will your money last in retirement?')+'</h1><p class="wzs">'+T('5 kurze Fragen, ca. 1 Minute. Danach siehst du, wie wahrscheinlich dein Geld reicht und was du tun kannst.','5 short questions, about 1 minute. Then you see how likely your money is to last and what you can do.')+'</p>'+
+ '<div class="wzprev" aria-hidden="true"><div class="wzpv">72<span> %</span></div><div><span class="wzpb">'+T('Beispiel','Example')+'</span><p>'+T('In 72 von 100 Börsen-Szenarien reicht dein Geld bis 85.','In 72 of 100 market scenarios your money lasts until 85.')+'</p></div></div>'+
+ '<ul class="wzlist"><li>'+T('Wahrscheinlichkeit aus 1.000 Börsen-Szenarien','Probability from 1,000 market scenarios')+'</li><li>'+T('Was du ändern kannst, mit Zahlen','What you can change, with numbers')+'</li><li>'+T('Alles bleibt auf deinem Gerät, ohne Anmeldung','Everything stays on your device, no sign-up')+'</li></ul></div>'}
+function wzRender(dir){var m=wzEl('wzMain'),S=wzSteps(),nx=wzEl('wzNext'),bk=wzEl('wzBack'),sk=wzEl('wzSkip'),pg=wzEl('wzProg');if(!m)return;bk.setAttribute('aria-label',T('Zurück','Back'));
+ wzEl('wz').classList.toggle('intro',WZ.i<0);wzEl('wz').classList.toggle('edit',WZ.mode==='edit');
+ if(WZ.i<0){m.innerHTML=wzIntro();nx.textContent=T('Los geht\'s','Let\'s go');nx.disabled=false;bk.hidden=true;pg.innerHTML='';sk.textContent=T('Erst ein Beispiel ansehen','See an example first');sk.hidden=false;
+  wzEl('wzLang').innerHTML='<button type="button" data-l="de" class="'+(LANG==='de'?'on':'')+'">DE</button><button type="button" data-l="en" class="'+(LANG==='en'?'on':'')+'">EN</button>';wzAnim(m,dir);return}
+ var s=S[WZ.i];bk.hidden=WZ.mode==='edit';sk.hidden=WZ.mode!=='edit';sk.textContent=T('Abbrechen','Cancel');pg.innerHTML=WZ.mode==='edit'?'':wzProgress();
+ var h=(WZ.mode==='first'?'<div class="wzk">'+T('Frage ','Question ')+(WZ.i+1)+T(' von 5',' of 5')+'</div>':'')+(s.teaser&&WZ.mode==='first'?'<div class="wzteaser" id="wzTeaser">'+wzTeaserText()+'</div>':'')+'<h1 class="wzq" id="wzQ" tabindex="-1">'+s.q+'</h1><p class="wzs">'+s.s+'</p>'+wzField(s,true)+'<p class="wze" id="wzErr" role="alert"></p>';
+ if(s.net)h+='<button type="button" class="wzmorebtn" id="wzNetBtn">'+T('Weiß ich nicht: aus meinem Netto schätzen','Not sure: estimate from my net pay')+'</button><div class="wzmore" id="wzNet" hidden><label class="wzl" for="wz_net">'+T('Dein Netto-Einkommen heute pro Monat','Your net income today per month')+'</label><div class="wzi"><input id="wz_net" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"><span class="wzu">€</span></div><p class="wzh2" id="wzNetOut">'+T('Faustregel: Im Ruhestand reichen oft ca. 80 % davon.','Rule of thumb: in retirement about 80% of it is often enough.')+'</p></div>';
+ if(s.pen)h+='<p class="wzh2" id="wzPenNote"'+(wzPenEst()&&WZ.touched.pension?'':' hidden')+'>'+T('Wir rechnen mit 1.530 € brutto (Beispielwert). Mit deiner Renteninformation wird das Ergebnis genauer.','We assume 1,530 € gross (example value). Your pension statement makes the result more accurate.')+'</p>';
+ if(s.extra)h+='<button type="button" class="wzmorebtn" id="wzMoreBtn" aria-expanded="false">'+s.more+'</button><div class="wzmore" id="wzMore" hidden>'+s.extra.map(function(f){return '<div class="wzx">'+wzField(f,false)+'</div>'}).join('')+'</div>';
+ m.innerHTML=h;nx.textContent=WZ.mode==='edit'?T('Fertig','Done'):WZ.i===4?T('Ergebnis zeigen','Show my result'):T('Weiter','Next');wzCheck();wzAnim(m,dir);
+ var inp=wzEl('wz_'+s.k);if(inp&&(s.focus||WZ.mode==='edit')&&dir!=='none'){try{inp.focus({preventScroll:true})}catch(e){inp.focus()}}else{var q=wzEl('wzQ');if(q)try{q.focus({preventScroll:true})}catch(e){}}
+ if(s.teaser)wzTeaserPoll()}
+function wzAnim(m,dir){if(dir==='none')return;m.classList.remove('fwd','bwd');void m.offsetWidth;m.classList.add(dir==='back'?'bwd':'fwd')}
+function wzPenEst(){try{return localStorage.getItem('flp.penEst')==='1'}catch(e){return false}}
+function wzSetPenEst(v){try{v?localStorage.setItem('flp.penEst','1'):localStorage.removeItem('flp.penEst')}catch(e){}}
+function wzTeaserText(){if(!RES.length||document.body.classList.contains('busy'))return T('Zwischenstand wird berechnet …','Calculating your interim result …');var m=RES[0].mc,p=RES[0][1].p,j=0,b=1e9;m.age.forEach(function(a,k){var d=Math.abs(a-p.drawStart);if(d<b){b=d;j=k}});
+ return T('Zwischenstand: Mit '+Math.round(p.drawStart)+' hast du voraussichtlich ca. <b>'+fMM(m.p50[j])+'</b> (mittleres Szenario, heutige Kaufkraft). Reicht das? Noch 2 Fragen.','So far: at '+Math.round(p.drawStart)+' you will likely have about <b>'+fMM(m.p50[j])+'</b> (middle scenario, today\'s money). Is that enough? 2 more questions.')}
+function wzTeaserPoll(){var n=0;(function t(){var e=wzEl('wzTeaser');if(!e)return;e.innerHTML=wzTeaserText();if((document.body.classList.contains('busy')||!RES.length)&&n++<40)setTimeout(t,120)})()}
+function wzRaw(e){return e.value.replace(/\D/g,'')}
+function wzCheck(){var S=wzSteps();if(WZ.i<0)return true;var s=S[WZ.i],e=wzEl('wz_'+s.k),er=wzEl('wzErr'),nx=wzEl('wzNext'),v=e?wzRaw(e):'',msg='';
+ if(v===''){nx.disabled=true;if(er)er.textContent='';return false}
+ msg=checkField(s.k,v)||'';
+ if(!msg&&s.k==='age0'&&+v>=N('drawStart'))msg=T('Dein Alter muss unter dem Auszahlungsalter ('+Math.round(N('drawStart'))+') liegen. Ändere es unten.','Your age must be below the withdrawal age ('+Math.round(N('drawStart'))+'). Change it below.');
+ if(er)er.textContent=msg;nx.disabled=!!msg;return !msg}
+function wzSet(k,v){if(v===''&&!STR[k])return;st[k]=STR[k]?String(v):+v;if(k==='mA'&&WZ.mode==='first'){st.mB=DEF.mB;st.mC=DEF.mC}var el=document.getElementById(k);if(el)el.value=FMT[k]&&v!==''?groupInt(+v):v;schedule()}
+function wzOpen(i,mode){WZ.mode=mode||'first';WZ.snap=WZ.mode==='edit'?JSON.stringify(st):null;WZ.i=i;WZ.open=true;if(WZ.mode==='first'){WZ.touched={};st.nPlans=1;ui.plan=0;ui.bc='done';try{localStorage.setItem('flp.wiz','open')}catch(e){}}
+ var w=wzEl('wz');w.hidden=false;document.body.classList.add('wzon');wzFit();if(WZ.mode==='first'){try{history.replaceState({wz:i},'',location.href)}catch(e){}}wzRender('fwd')}
+function wzClose(){WZ.open=false;document.body.classList.add('wzdone');wzEl('wz').hidden=true;document.body.classList.remove('wzon');fill();validateAll();planVis();try{quick()}catch(e){}}
+function wzFinish(skipped){try{localStorage.setItem('flp.wiz','done')}catch(e){}st.nPlans=Math.max(1,+st.nPlans||1);if(skipped){st.nPlans=1;ui.plan=0;ui.bc='done'}
+ var m=wzEl('wzMain'),pv=$('probVal');if(!skipped){m.innerHTML='<div class="wzcalc"><div class="wzspin" aria-hidden="true"></div><p>'+T('Wir rechnen 1.000 Börsen-Szenarien durch …','Running 1,000 market scenarios …')+'</p></div>';wzEl('wzNext').disabled=true}
+ if(pv)pv._v=0;wzClose0Later(skipped?0:750)}
+function wzClose0Later(ms){setTimeout(function(){wzClose();save();window.scrollTo(0,0);schedule()},ms)}
+function wzNext(){if(WZ.i<0){WZ.i=0;try{history.pushState({wz:0},'',location.href)}catch(e){}wzRender('fwd');return}
+ if(!wzCheck())return;var S=wzSteps(),s=S[WZ.i];WZ.touched[s.k]=1;
+ if(WZ.mode==='edit'){wzClose();save();schedule();return}
+ if(WZ.i>=4){wzFinish(false);return}
+ WZ.i++;try{history.pushState({wz:WZ.i},'',location.href)}catch(e){}wzRender('fwd')}
+function wzBack(){if(WZ.mode==='edit'){if(WZ.snap){Object.assign(st,JSON.parse(WZ.snap));schedule()}wzClose();return}history.back()}
+function wzFit(){var w=wzEl('wz'),vv=window.visualViewport;if(!w||!vv)return;if(matchMedia('(min-width:960px)').matches){w.style.height='';w.style.top='';return}w.style.height=vv.height+'px';w.style.top=vv.offsetTop+'px'}
+function wzBoot(){var w=wzEl('wz');if(!w)return;
+ w.addEventListener('input',function(e){var t=e.target;if(!t||t.tagName!=='INPUT')return;var k=t.getAttribute('data-k');if(t.id==='wz_net'){fmtLive(t);var x=+wzRaw(t);if(x>0){var l=Math.round(x*0.8/50)*50,mi=wzEl('wz_lifestyle');mi.value=groupInt(l);wzSet('lifestyle',l);wzEl('wzNetOut').innerHTML=T('Faustregel: Im Ruhestand reichen oft ca. 80 % davon: <b>'+wzMoney(l)+'</b>. Oben eingetragen, du kannst es ändern.','Rule of thumb: in retirement about 80% is often enough: <b>'+wzMoney(l)+'</b>. Filled in above, you can change it.');wzCheck()}return}
+  if(!k)return;fmtLive(t);var v=wzRaw(t);if(k==='pension'){wzSetPenEst(false);var pn=wzEl('wzPenNote');if(pn)pn.hidden=true}
+  w.querySelectorAll('.wzchip[data-k="'+k+'"]').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-cv')===v)});
+  if(t.closest('.main'))WZ.touched[k]=1;var msg=v===''?'':checkField(k,v);if(!msg)wzSet(k,v);wzCheck()});
+ w.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(e.target.closest('.main'))wzNext();else e.target.blur()}});
+ w.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');if(!t)return;
+  if(t.id==='wzNext'){wzNext();return}if(t.id==='wzBack'){wzBack();return}
+  if(t.id==='wzSkip'){if(WZ.mode==='edit'){if(WZ.snap){Object.assign(st,JSON.parse(WZ.snap));schedule()}wzClose();return}wzFinish(true);return}
+  if(t.hasAttribute('data-l')){setLang(t.getAttribute('data-l'));wzRender('none');return}
+  if(t.id==='wzMoreBtn'){var mo=wzEl('wzMore'),o=mo.hidden;mo.hidden=!o;t.setAttribute('aria-expanded',o?'true':'false');t.classList.toggle('open',o);return}
+  if(t.id==='wzNetBtn'){var ne=wzEl('wzNet');ne.hidden=false;t.hidden=true;var ni=wzEl('wz_net');if(ni)ni.focus();return}
+  if(t.hasAttribute('data-sv')){var sg=t.parentNode,k=sg.getAttribute('data-k');sg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===t)});wzSet(k,t.getAttribute('data-sv'));return}
+  if(t.hasAttribute('data-cv')){var k2=t.getAttribute('data-k'),cv=t.getAttribute('data-cv'),inp=wzEl('wz_'+k2),pn2=wzEl('wzPenNote');
+   if(cv==='est'){cv=String(DEF.pension);wzSetPenEst(true);if(pn2)pn2.hidden=false}else if(k2==='pension'){wzSetPenEst(false);if(pn2)pn2.hidden=true}
+   inp.value=FMT[k2]?groupInt(+cv):cv;w.querySelectorAll('.wzchip[data-k="'+k2+'"]').forEach(function(c){c.classList.toggle('on',c===t)});
+   if(inp.closest('.main'))WZ.touched[k2]=1;wzSet(k2,cv);if(wzCheck()&&inp.closest('.main')&&WZ.mode==='first'&&!t.closest('.wzmore')){var b0=wzEl('wzNext');b0.classList.add('pulse');setTimeout(function(){b0.classList.remove('pulse')},400)}
+   if(k2==='drawStart'){var mb=wzEl('wzMoreBtn');if(mb)mb.textContent=T('Geld aus dem Vermögen ab '+cv+' · ändern','Money from your savings from '+cv+' · change');wzCheck()}return}});
+ addEventListener('popstate',function(e){if(!WZ.open||WZ.mode!=='first')return;var i=e.state&&typeof e.state.wz==='number'?e.state.wz:-1;var d=i<WZ.i?'back':'fwd';WZ.i=i;wzRender(d)});
+ if(window.visualViewport){visualViewport.addEventListener('resize',wzFit);visualViewport.addEventListener('scroll',wzFit)}addEventListener('resize',wzFit);
+ // result-page entry points
+ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-wzs],[data-wzstart],[data-cmp]');if(!t)return;
+  if(t.hasAttribute('data-wzs')){wzOpen(+t.getAttribute('data-wzs'),'edit');return}
+  if(t.hasAttribute('data-wzstart')){wzOpen(-1,'first');return}
+  if(t.hasAttribute('data-cmp'))cmpAdd(t.getAttribute('data-cmp'))});
+ var s0=null;try{s0=localStorage.getItem('flp.wiz')}catch(e){}
+ var fromLink=/#p=/.test(location.hash);WZ.link=fromLink;
+ if(fromLink||s0==='done'||(s0===null&&WZ.hadSaved)){document.body.classList.add('wzdone');if(s0!=='done')try{localStorage.setItem('flp.wiz','done')}catch(e){}try{quick()}catch(e){}return}
+ wzOpen(-1,'first')}
+// Plan B/C from a suggestion: copy the plan in focus, change one thing
+function cmpAdd(spec){var n=RES.length;if(n>=3)return;var src=PL[ui.plan],dst=PL[n],a=spec.split(':');['y','m','k','e','f','x','d'].forEach(function(f){st[dst[f]]=st[src[f]]});
+ if(a[0]==='m')st[dst.m]=+a[1];if(a[0]==='d')st[dst.d]=+a[1];st.nPlans=n+1;ui.bc='done';fill();planVis();save();schedule();
+ cmpToast(T(dst.n+' ist angelegt. Oben wechselst du zwischen den Plänen, unten siehst du sie im Vergleich.',dst.n+' has been added. Switch between plans at the top, compare them further down.'))}
+function cmpToast(t){var e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},4500)}
+function cmpBtn(spec,label){return RES.length<3?'<button type="button" class="cmpb" data-cmp="'+spec+'">'+label+'</button>':''}
+try{WZ.hadSaved=!!localStorage.getItem('flp.v10')}catch(e){WZ.hadSaved=false}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wzBoot);else wzBoot();
 </script></body></html>
