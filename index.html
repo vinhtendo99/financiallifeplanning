@@ -603,9 +603,16 @@ html.pure .wz .wzi.main input,html.pure .wz .wzi.main input:focus{padding:0;font
 .wzpv{white-space:nowrap}
 .wzlogo{box-shadow:none}
 /* result page entry points */
+html.pure .scrub .s3{display:flex;gap:24px;margin-top:8px;font-size:13px;color:var(--text2)}
+html.pure .scrub .s3 span{display:flex;flex-direction:column;gap:2px}
+html.pure .scrub .s3 em{font-style:normal}
+html.pure .scrub .s3 b{font-size:17px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+html.pure .scrub .sh{margin-top:8px}
+html.pure #scr3{min-height:132px}
 @media (max-width:959px){#goWz{display:none!important}}
 html.pure #quick.qmode>div>.eyebrow:first-child{display:none}
-html.pure #quick.qmode{margin-top:var(--sp-4);gap:var(--sp-2)}
+html.pure #quick.qmode{gap:var(--sp-2)}
+@media (max-width:959px){html.pure .pswitch{margin:var(--sp-3) 0 calc(-1 * var(--sec,40px))!important}html.pure #quick{margin-top:var(--sp-4)!important}html.pure #quick .qhead{min-height:32px}}
 #quick .qhead{display:flex;justify-content:space-between;align-items:center;min-height:40px}
 #quick .qhead .eyebrow{margin:0}
 body.wzon .app,body.wzon .bnav,body.wzon #pswitch,body.wzon #toast{visibility:hidden}
@@ -779,7 +786,7 @@ html.pure #quick .qchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-
 <li><b>Not included:</b> church tax, exact income tax on pension and rent (flat deduction), contribution ceiling for voluntarily insured members, distributing ETFs, exchange rates, bonds and single stocks as separate asset classes, inheritance, property value, the Altersvorsorgedepot.</li>
 <li><b>As of:</b> December 2026.</li></ol></div>
 </details></section>
-<p class="ver" id="ver">Version 0.92 · 19.12.2026</p>
+<p class="ver" id="ver">Version 0.93 · 19.12.2026</p>
 </div>
 <section id="printSum" class="printonly"></section>
 <div id="expBack"></div><section class="card" id="expCard"><div class="exh"><h2 data-en="Save or share your plan">Plan speichern oder teilen</h2><button type="button" class="xbtn" id="expClose" aria-label="Schließen">×</button></div><p class="note" data-en="The link contains your inputs. Bookmark it or send it to someone. For a check by an AI assistant (ChatGPT, Claude, Gemini), copy the summary.">Der Link enthält deine Eingaben. Leg ihn als Lesezeichen ab oder schick ihn weiter. Für eine Prüfung durch eine KI (ChatGPT, Claude, Gemini) kopierst du die Zusammenfassung.</p>
@@ -1068,7 +1075,7 @@ o2:'Average yearly growth of your savings after withdrawals start, if markets ar
  HELP_EN['f'+x]='How often you pay in the extra amount: yearly (every 12 months), half-yearly (every 6 months) or quarterly (every 3 months). The first payment comes after that period. Example: quarterly with 3000 EUR is 12,000 EUR extra per year.';
  HELP_EN['d'+x]='Only for this savings plan: from what age you withdraw money. Leave it empty to use the age from "Your goal". That way you can compare plans with different withdrawal ages. Example: 65.'});
 var INFO_EN={
-chart3:function(){return 'The thick line is the middle scenario: in half of the 1,000 scenarios you have more, in the other half less. The shaded area shows where 80% of scenarios lie. Thin lines are the other plans. Tap the chart to see a given age. '+PNOTE+' '+(ui.real?'Today\'s purchasing power: inflation of '+nf(N('inflation'),N('inflation')%1?1:0)+'% per year is taken out.':'Account balance then: what will actually be in your account. It is higher, but because of inflation it does not buy more.')},
+chart3:function(){return 'The thick line is the middle scenario: in half of the 1,000 scenarios you have more, in the other half less. The shaded area runs from the bad to the good scenario: only 1 in 10 scenarios is worse than the lower line, only 1 in 10 better than the upper one. Thin lines are the other plans. '+PNOTE+' '+(ui.real?'Today\'s purchasing power: inflation of '+nf(N('inflation'),N('inflation')%1?1:0)+'% per year is taken out.':'Account balance then: what will actually be in your account. It is higher, but because of inflation it does not buy more.')},
 cmp:function(){return 'Per plan: chance that the money lasts, middle-scenario savings when withdrawals start and at the end, and the highest monthly income (savings plus pension) that lasts until age '+N('endAge')+' even with a crash when withdrawals start and weak years afterwards. Values '+(ui.real?'in today\'s purchasing power.':'nominal.')},
 chart1:'Shows how your savings grow over time and shrink again once withdrawals start. Each line is a savings plan. "Today\'s purchasing power" is adjusted for inflation: what you could buy with it today. "Nominal" is the amount that will later be in your account. Because of inflation it is larger, but it does not buy more.',
 focus:'You can compare up to three savings plans. The "plan in focus" is the one the summary at the top, the recommendations and the range refer to. Select it by clicking a card.',
@@ -1158,7 +1165,7 @@ HELP.maxRate='Höchstens so viel Prozent deines Netto-Einkommens hält die Seite
 HELP.cash='Geld auf Tagesgeld- oder Festgeldkonten heute, in Euro. Es bleibt bei Börsencrashs stabil, bringt aber nur den Zins. Bei Auszahlungen wird es zuerst verbraucht. Kein Tagesgeld: 0. Beispiel: 10000.';
 ['A','B','C'].forEach(function(x){HELP['k'+x]='Wie viel du zusätzlich jeden Monat aufs Tagesgeld legst, solange du sparst. Tagesgeld schwankt nicht und schützt in einem Crash, bringt aber nur den Zins. So steuerst du dein Risiko: mehr Tagesgeld heißt ruhiger, aber meist weniger Vermögen. Kein Tagesgeld-Sparen: 0. Beispiel: 100.'});
 var INFO={
-chart3:function(){return 'Die dicke Linie ist das mittlere Szenario: In der Hälfte der 1.000 Szenarien hast du mehr, in der anderen Hälfte weniger. Die Fläche zeigt, wo 80 % der Szenarien liegen. Dünne Linien sind die anderen Pläne. Tippe aufs Diagramm, um ein Alter zu sehen. '+PNOTE+' '+(ui.real?'Heutige Kaufkraft: Die Preissteigerung von '+nf(N('inflation'),N('inflation')%1?1:0)+' % pro Jahr ist herausgerechnet.':'Kontostand dann: der Betrag, der später wirklich auf dem Konto steht. Er ist höher, kauft wegen der Preissteigerung aber nicht mehr.')},
+chart3:function(){return 'Die dicke Linie ist das mittlere Szenario: In der Hälfte der 1.000 Szenarien hast du mehr, in der anderen Hälfte weniger. Die Fläche reicht vom schlechten bis zum guten Szenario: Nur 1 von 10 Szenarien verläuft schlechter als die untere Linie, nur 1 von 10 besser als die obere. Dünne Linien sind die anderen Pläne. '+PNOTE+' '+(ui.real?'Heutige Kaufkraft: Die Preissteigerung von '+nf(N('inflation'),N('inflation')%1?1:0)+' % pro Jahr ist herausgerechnet.':'Kontostand dann: der Betrag, der später wirklich auf dem Konto steht. Er ist höher, kauft wegen der Preissteigerung aber nicht mehr.')},
 cmp:function(){return 'Pro Plan: Chance, dass das Geld reicht, Vermögen im mittleren Szenario bei Auszahlungsbeginn und am Ende, und das höchste Monats-Einkommen (Vermögen plus Rente), das auch bei einem Crash zu Beginn der Auszahlungen und schwachen Jahren danach bis Alter '+N('endAge')+' reicht. Werte '+(ui.real?'in heutiger Kaufkraft.':'nominal.')},
 chart1:'Zeigt, wie dein Vermögen mit der Zeit wächst und nach Beginn der Auszahlungen wieder sinkt. Jede Linie ist ein Sparplan. "Heutige Kaufkraft" ist inflationsbereinigt: so viel könntest du dir heute dafür kaufen. "Nominal" ist der Betrag, der später auf dem Konto steht. Wegen der Preissteigerung ist sie größer, aber du kannst dir dafür nicht mehr kaufen.',
 focus:'Du kannst bis zu drei Sparpläne vergleichen. Der "Plan im Fokus" ist der, auf den sich die Zusammenfassung oben, die Empfehlungen und die Spannbreite beziehen. Wähle ihn mit einem Klick auf eine Karte.',
@@ -1336,7 +1343,7 @@ function setup(cv){var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clie
 function nice(max){var e=Math.pow(10,Math.floor(Math.log10(max/4||1))),m=max/4/e,s=m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10;return s*e}
 var H1=-1,H2=-1,G=null;
 function frame(cv,series,markers,yt){
- var S=setup(cv),g=S.g,L=58,Rr=(isPure()&&cv.id==='c1')?30:cv.id==='c3'?22:10,T=yt?28:12,B=24,W=S.w-L-Rr,Hh=S.h-T-B,max=1,a0=series[0].o.age[0],aE=series[0].o.age[series[0].o.age.length-1];
+ var S=setup(cv),g=S.g,L=58,Rr=(isPure()&&cv.id==='c1')?30:cv.id==='c3'?(RES.length===1?(LANG==='en'?50:62):22):10,T=yt?28:12,B=24,W=S.w-L-Rr,Hh=S.h-T-B,max=1,a0=series[0].o.age[0],aE=series[0].o.age[series[0].o.age.length-1];
  series.forEach(function(s){s.v.forEach(function(v){if(v>max)max=v})});
  var step=nice(max),top=Math.ceil(max/step)*step,X=function(a){return L+(a-a0)/(aE-a0)*W},Y=function(v){return T+Hh-(v/top)*Hh};
  g.font='12px -apple-system,sans-serif';g.textBaseline='middle';
@@ -1425,7 +1432,8 @@ function chart3(){var S=c3S(),f=S[ui.plan],p=f.p,col=css(PL[ui.plan].c);
  var gg=g.createLinearGradient(0,F.T,0,F.T+F.Hh);gg.addColorStop(0,hexA(col,.34));gg.addColorStop(1,hexA(col,.04));g.fillStyle=gg;g.beginPath();f.p90.forEach(function(v,k){var x=F.X(f.m.age[k]),y=F.Y(v);k?g.lineTo(x,y):g.moveTo(x,y)});
  for(var k=f.p10.length-1;k>=0;k--)g.lineTo(F.X(f.m.age[k]),F.Y(f.p10[k]));g.closePath();g.fill();
  var lightLook=document.documentElement.classList.contains('plight');
- S.forEach(function(s,i){if(i!==ui.plan)line(F,s.o,s.p50,css(PL[i].c),1.5,null,lightLook?.7:.5)});line(F,f.o,f.p50,col,3);
+ line(F,f.o,f.p90,col,1.2,[4,4],.6);line(F,f.o,f.p10,col,1.2,[4,4],.6);S.forEach(function(s,i){if(i!==ui.plan)line(F,s.o,s.p50,css(PL[i].c),1.5,null,lightLook?.7:.5)});line(F,f.o,f.p50,col,3);
+ if(S.length===1){var n1=f.p50.length-1,E1=[{t:T('Gut','Good'),y:F.Y(f.p90[n1]),w:400},{t:T('Mittel','Middle'),y:F.Y(f.p50[n1]),w:700},{t:T('Schlecht','Bad'),y:F.Y(f.p10[n1]),w:400}];for(var q1=1;q1<3;q1++)if(E1[q1].y-E1[q1-1].y<15)E1[q1].y=E1[q1-1].y+15;g.textAlign='left';g.textBaseline='middle';E1.forEach(function(e){e.y=Math.max(F.T+6,Math.min(F.T+F.Hh-6,e.y));g.font=e.w+' 11px -apple-system,sans-serif';g.fillStyle=e.w>500?col:css('--text2');g.fillText(e.t,F.L+F.W+6,e.y)})}
  if(S.length>1){var E=S.map(function(s,i){return {i:i,y:F.Y(s.p50[s.p50.length-1])}}).sort(function(a,b){return a.y-b.y});for(var q=1;q<E.length;q++)if(E[q].y-E[q-1].y<16)E[q].y=E[q-1].y+16;g.font='700 11px -apple-system,sans-serif';g.textAlign='left';g.textBaseline='middle';E.forEach(function(e){e.y=Math.max(F.T+6,Math.min(F.T+F.Hh-6,e.y));g.fillStyle=css(PL[e.i].c);g.fillText(PL[e.i].n.replace('Plan ',''),F.L+F.W+7,e.y)})}
  if(H3>=0){cross(F,H3);[f.p10,f.p50,f.p90].forEach(function(v){dotAt(F,f.o,v,H3,col)});S.forEach(function(s,i){if(i!==ui.plan)dotAt(F,s.o,s.p50,H3,css(PL[i].c))})}}
 function probRender(){var m=RES[ui.plan].mc,p=RES[ui.plan][1].p,E=p.endAge,b2=band(m.rate),pc=Math.round(m.rate*100);
@@ -1435,14 +1443,15 @@ function probRender(){var m=RES[ui.plan].mc,p=RES[ui.plan][1].p,E=p.endAge,b2=ba
  if(st.mode==='pct')nt+=T(' Hinweis: Beim Modus "Fester Prozentsatz vom Vermögen" wird das Vermögen nie ganz leer, deshalb ist die Wahrscheinlichkeit dort wenig aussagekräftig.',' Note: with "Fixed percentage of savings" your savings never fully run out, so the probability says little in that mode.');
 
  $('probNote').textContent=nt;PNOTE=nt;
- var c3='var('+PL[ui.plan].c+')';$('leg3').innerHTML=lk('lnk','background:'+c3,T('mittleres Szenario','middle scenario'))+lk('band','background:'+c3,T('80 % der Szenarien','80% of scenarios'))+(RES.length>1?lk('lnk thin','background:var(--text2)',T('andere Pläne','other plans')):'')}
+ var c3='var('+PL[ui.plan].c+')';$('leg3').innerHTML=lk('lnk','background:'+c3,T('mittleres Szenario','middle scenario'))+lk('band','background:'+c3,T('schlechtes bis gutes Szenario','bad to good scenario'))+(RES.length>1?lk('lnk thin','background:var(--text2)',T('andere Pläne','other plans')):'')}
 function eu(x){return x.replace(/ EUR$/,'<span class="cu"> EUR</span>')}
 function readouts(){if(!isPure()||!RES.length)return;var key=ui.real?'real':'nom',rs=RES[ui.plan],o=rs[ui.cs].o,p=rs[ui.cs].p,A=T('Alter ','Age '),h=H1>=0?H1:idx(o,p.drawStart),oth='';
  if(H1>=0&&RES.length>1)oth='<div class="so">'+RES.map(function(r,k){return k===ui.plan?'':'<span><i style="background:var('+PL[k].c+')"></i>'+PL[k].n+' '+fMM(r[ui.cs].o[key][h])+'</span>'}).join('')+'</div>';
  $('scr1').innerHTML='<div class="sv">'+eu(fMM(o[key][h]))+'</div><div class="sc">'+CS[ui.cs].n+' · '+PL[ui.plan].n+' · '+A+o.age[h]+(H1>=0?'':' · '+T('Auszahlungsbeginn','withdrawals start'))+'</div>'+oth;
  var S=c3S(1),f=S[ui.plan],m=f.m,j=H3>=0?H3:Math.max(0,Math.min(m.age.length-1,Math.round(p.drawStart-m.age[0])));
  var hov=matchMedia('(hover:hover)').matches,oth=S.length>1?'<div class="so">'+S.map(function(s,k){return k===ui.plan?'':'<span><i style="background:var('+PL[k].c+')"></i>'+PL[k].n+' '+fMM(s.p50[j])+'</span>'}).join('')+'</div>':'';
- $('scr3').innerHTML=H3>=0?'<div class="sv">'+T('Mit ','At ')+m.age[j]+': '+eu(fMM(f.p50[j]))+'</div><div class="sc">'+PL[ui.plan].n+T(', mittleres Szenario',', middle scenario')+'</div>'+oth:'<div class="sc">'+(hov?T('Fahr mit der Maus übers Diagramm: So viel Vermögen hast du in jedem Alter.','Move your mouse over the chart to see your savings at any age.'):T('Tippe und zieh übers Diagramm: So viel Vermögen hast du in jedem Alter.','Tap and drag across the chart to see your savings at any age.'))+'</div>'}
+ var hint='<div class="sc sh">'+(hov?T('Fahr mit der Maus übers Diagramm: So viel Vermögen hast du in jedem Alter.','Move your mouse over the chart to see your savings at any age.'):T('Tippe und zieh übers Diagramm: So viel Vermögen hast du in jedem Alter.','Tap and drag across the chart to see your savings at any age.'))+'</div>';
+ $('scr3').innerHTML='<div class="sv">'+T('Mit ','At ')+m.age[j]+': '+eu(fMM(f.p50[j]))+'</div><div class="sc">'+PL[ui.plan].n+T(', mittleres Szenario',', middle scenario')+'</div><div class="s3"><span><em>'+T('Schlechtes Szenario','Bad scenario')+'</em><b>'+fMM(f.p10[j])+'</b></span><span><em>'+T('Gutes Szenario','Good scenario')+'</em><b>'+fMM(f.p90[j])+'</b></span></div>'+oth+(H3>=0?'':hint)}
 function animNum(el,to,suf){var from=el._v==null?to:el._v;el._v=to;if(from===to||matchMedia('(prefers-reduced-motion:reduce)').matches){el.innerHTML=to+'<span class="pcs">'+suf+'</span>';return}var t0=performance.now(),d=450;(function st(t){var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.innerHTML=Math.round(from+(to-from)*e)+'<span class="pcs">'+suf+'</span>';if(k<1&&el._v===to)requestAnimationFrame(st)})(t0)}
 var GB=[[0,50,'r',T('Reicht eher nicht','Probably not enough'),T('In mehr als der Hälfte der Szenarien ist das Geld vorher aufgebraucht.','In more than half of the scenarios the money runs out early.')],[50,75,'o',T('Knapp','Tight'),T('Gut möglich, dass es nicht reicht. Ein Puffer hilft.','It may well not last. A buffer helps.')],[75,90,'y',T('Solide','Solid'),T('Reicht meistens, wenn du in schlechten Börsenjahren etwas weniger ausgibst.','Usually lasts if you spend a bit less in bad market years.')],[90,101,'g',T('Sehr sicher','Very safe'),T('Reicht in fast allen Szenarien. Du hast Spielraum.','Lasts in almost all scenarios. You have room to spare.')]];
 function gauge(pc){var g=$('gauge');g.innerHTML='<div class="gt"></div><b style="left:'+Math.max(1,Math.min(99,pc))+'%"></b><em class="gh"></em>'+[50,75,90].map(function(v){return '<i class="gk" style="left:'+v+'%">'+v+'</i>'}).join('')+'<div class="gtip" id="gtip"></div>';
